@@ -125,11 +125,12 @@ ol.feat {{ padding-left: 18px; }}
 </header>
 
 <h2>Profile</h2>
-<p>Mycologist and marine microbiologist whose research addresses the diversity, systematics and ecology of fungi and
-their associated microbial communities. Rooted in molecular phylogenetics, the work has extended from terrestrial
-plant-associated fungi to marine habitats, including mangroves, oxygen-minimum zones, abyssal sediments and
-oil-derived tarballs along the Indian coastline. Editor-in-Chief of <i>MycoAsia – Journal of Modern Mycology</i> and
-creator of the FungusGuru knowledge platform.</p>
+<p><b>Dr. Belle Damodara Shenoy</b>, Scientist F at CSIR-National Institute of Oceanography, Regional Centre
+Visakhapatnam, traces fungi from India&rsquo;s mangroves and coasts to the deep sea, and shares that knowledge as
+Editor-in-Chief of <i>MycoAsia – Journal of Modern Mycology</i> and creator of FungusGuru.com.
+The research addresses the diversity, systematics and ecology of fungi and their associated microbial communities.
+Rooted in molecular phylogenetics, the work has extended from terrestrial plant-associated fungi to marine habitats,
+including mangroves, oxygen-minimum zones, abyssal sediments and oil-derived tarballs along the Indian coastline.</p>
 
 <h2>Positions and roles</h2>
 <table class="kv">
