@@ -29,6 +29,12 @@ GROUPS = [  # (heading, types)
 ]
 
 
+def title_end(t):
+    """Italicised title with one closing mark: '?' or '!' kept, otherwise a full stop."""
+    t = build.italicise(t).rstrip(". ")
+    return t if re.search(r"[?!](</i>)?$", t) else t + "."
+
+
 def plain_authors(a):
     a = re.sub(r"<a [^>]*>(.*?)</a>", r"\1", a)  # drop OpenAlex links, keep <b> on own name
     return a
@@ -45,8 +51,8 @@ def link_text(url):
 
 def pub_li(p):
     cites = ' <span class="ct">[%d citation%s]</span>' % (p["cites"], "" if p["cites"] == 1 else "s") if p["cites"] else ""
-    return ('<li>%s (%d). %s. <i>%s</i>. %s%s</li>' % (
-        plain_authors(p["authors"]), p["year"], build.italicise(p["title"]).rstrip("."),
+    return ('<li>%s (%d). %s <i>%s</i>. %s%s</li>' % (
+        plain_authors(p["authors"]), p["year"], title_end(p["title"]),
         html.escape(p["venue"]), link_text(p["doi"]), cites))
 
 
@@ -68,8 +74,8 @@ def main(out_pdf):
 
     photo = os.path.join(ROOT, "assets", "photo.jpg").replace("\\", "/")
     today = datetime.date.today()
-    feat = "".join('<li>%s (%d). %s. <i>%s</i>. <span class="ct">[%s citations]</span></li>'
-                   % (plain_authors(p["authors"]), p["year"], build.italicise(p["title"]).rstrip("."),
+    feat = "".join('<li>%s (%d). %s <i>%s</i>. <span class="ct">[%s citations]</span></li>'
+                   % (plain_authors(p["authors"]), p["year"], title_end(p["title"]),
                       html.escape(p["venue"]), format(p["cites"], ",")) for p in featured)
 
     doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
