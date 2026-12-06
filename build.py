@@ -165,7 +165,9 @@ def build():
     works = clean_works(json.load(open(os.path.join(ROOT, "data", "openalex-works.json"), encoding="utf-8")))
     author = json.load(open(os.path.join(ROOT, "data", "openalex-author.json"), encoding="utf-8"))
     counts = sorted((p["cites"] for p in works), reverse=True)
-    stats = {"works": len(works), "cites": sum(counts), "h": sum(1 for i, c in enumerate(counts, 1) if c >= i)}
+    # Citation figures are OpenAlex's own author-profile numbers, so they match what readers see on OpenAlex.
+    # (Summing the listed works would add citations of papers OpenAlex does not credit to this author.)
+    stats = {"works": len(works), "cites": author["cited_by_count"], "h": author["summary_stats"]["h_index"]}
     works.sort(key=lambda p: (-p["year"], p["title"].lower()))
     years = sorted({p["year"] for p in works}, reverse=True)
     first_year = min(years)
