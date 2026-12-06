@@ -169,9 +169,8 @@ including mangroves, oxygen-minimum zones, abyssal sediments and oil-derived tar
 
 <h2>Teaching, training and mentoring</h2>
 <p>Trains students, researchers and early-career scientists in fungal identification and taxonomy, DNA barcoding,
-molecular phylogenetic analysis and scientific writing, through workshops, hands-on skill-development programmes and
-outreach. Mentors students and early-career researchers in research planning, molecular and phylogenetic analysis,
-taxonomy and scientific writing.</p>
+molecular phylogenetic analysis and scientific writing, through workshops, hands-on programmes and outreach; guides
+individual students and early-career researchers from first research plan to publication.</p>
 
 <h2>Most-cited papers as first or corresponding author</h2>
 <ol class="feat">{feat}</ol>
