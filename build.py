@@ -119,7 +119,7 @@ def excluded_dois():
 def clean_works(raw):
     out, seen = [], set()
     for w in raw["results"]:
-        if w["type"] in ("dataset", "peer-review", "paratext", "preprint", "dissertation"):
+        if w["type"] in ("dataset", "peer-review", "paratext", "preprint"):
             continue
         if (w.get("doi") or "").lower().replace("https://doi.org/", "") in excluded_dois():
             continue
