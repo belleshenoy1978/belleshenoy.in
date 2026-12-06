@@ -25,6 +25,8 @@
  "sameAs":["https://orcid.org/@@ORCID@@","https://www.nio.res.in/profile/1285/dr-belle-damodara-shenoy","https://openalex.org/@@AUTHOR_ID@@","https://www.mycoasia.org","https://www.fungusguru.com"]}
 </script>
 <link rel="stylesheet" href="/assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QX16ZXV3LH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QX16ZXV3LH');</script>
 </head>
 <body>
 <header class="top" id="top">
@@ -153,7 +155,13 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>&copy; @@THIS_YEAR@@ Belle Damodara Shenoy</span><span>www.belleshenoy.in</span></div></footer>
+<footer><div class="wrap"><span>&copy; @@THIS_YEAR@@ Belle Damodara Shenoy</span><span class="visitors" hidden>Visitors: <b></b></span><span>www.belleshenoy.in</span></div></footer>
+<script>
+/* Footer visitor number: counted once a day per visitor (no cookies) and returned by www.mycoasia.in */
+(function(){var box=document.querySelector('footer .visitors');if(!box||!window.fetch)return;
+fetch('https://www.mycoasia.in/api/visits',{credentials:'omit',cache:'no-store'}).then(function(r){return r.ok?r.json():null})
+.then(function(d){if(d&&d.visitors){box.querySelector('b').textContent=d.visitors.toLocaleString('en-GB');box.hidden=false}}).catch(function(){});})();
+</script>
 
 <script>
 (function(){
