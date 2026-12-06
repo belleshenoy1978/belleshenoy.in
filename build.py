@@ -44,7 +44,7 @@ def refresh():
                 try:
                     w = get(url)
                     e["cites"], e["openalex"] = w.get("cited_by_count", 0), w["id"].rsplit("/", 1)[-1]
-                    e["oa"] = published_oa(w)
+                    e["oa"] = e.get("oa_manual") or published_oa(w)  # oa_manual: free at the publisher but OpenAlex doesn't know
                     e["author_ids"] = {a["author"]["display_name"]: a["author"]["id"].rsplit("/", 1)[-1]
                                        for a in w.get("authorships", []) if a["author"].get("id")}
                 except Exception as ex:
