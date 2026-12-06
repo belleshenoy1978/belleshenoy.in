@@ -183,13 +183,10 @@ def build():
         "@@ORCID@@": ORCID,
         "@@AUTHOR_ID@@": AUTHOR_ID,
         "@@SITE@@": SITE,
-        "@@BLOG_TEASERS@@": "".join(post_card(p) for p in posts[:3]),
-        "@@N_POSTS@@": str(len(posts)),
     }.items():
         page = page.replace(k, v)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
-    build_blog(posts)
-    build_sitemap(posts)
+    build_sitemap([])
     print("built index.html:", stats, "years", first_year, "-", years[0])
 
 
@@ -289,7 +286,7 @@ def build_blog(posts):
 
 
 def build_sitemap(posts):
-    urls = [SITE + "/", SITE + "/blog/"] + ["%s/blog/%s/" % (SITE, p["slug"]) for p in posts]
+    urls = [SITE + "/"]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % "".join(
         "  <url><loc>%s</loc></url>\n" % u for u in urls)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(xml)
