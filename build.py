@@ -126,6 +126,7 @@ def pub_item(p):
 
 
 def build():
+    posts = load_posts()
     works = clean_works(json.load(open(os.path.join(ROOT, "data", "openalex-works.json"), encoding="utf-8")))
     author = json.load(open(os.path.join(ROOT, "data", "openalex-author.json"), encoding="utf-8"))
     stats = {"works": len(works), "cites": author["cited_by_count"], "h": author["summary_stats"]["h_index"]}
@@ -160,10 +161,117 @@ def build():
         "@@ORCID@@": ORCID,
         "@@AUTHOR_ID@@": AUTHOR_ID,
         "@@SITE@@": SITE,
+        "@@BLOG_TEASERS@@": "".join(post_card(p) for p in posts[:3]),
+        "@@N_POSTS@@": str(len(posts)),
     }.items():
         page = page.replace(k, v)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
+    build_blog(posts)
+    build_sitemap(posts)
     print("built index.html:", stats, "years", first_year, "-", years[0])
+
+
+# ---------------------------------------------------------------- blog
+NAV = ('<a href="/#about">About</a><a href="/#research">Research</a><a href="/#publications">Publications</a>'
+       '<a href="/#teaching">Teaching</a><a href="/#mentoring">Students</a><a class="keep" href="/blog/">Blog</a><a href="/#contact">Contact</a>')
+
+
+def shell(title, desc, canonical, body, image=None):
+    img = image or SITE + "/assets/photo.jpg"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc, quote=True)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{html.escape(title, quote=True)}">
+<meta property="og:description" content="{html.escape(desc, quote=True)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{img}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top scrolled"><div class="wrap bar"><a class="mark" href="/">Belle <span>D.</span> Shenoy</a><nav>{NAV}</nav></div></header>
+<main>
+{body}
+</main>
+<footer><div class="wrap"><span>&copy; {datetime.date.today().year} Belle Damodara Shenoy</span><span><a href="/">www.belleshenoy.in</a></span></div></footer>
+</body>
+</html>
+"""
+
+
+def plain(h):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+
+def post_card(p, lazy=True):
+    img = ('<img src="/%s" alt="" loading="%s">' % (p["img"], "lazy" if lazy else "eager")) if p.get("img") else '<span class="ph"></span>'
+    return ('<a class="post-card" href="/blog/%s/">%s<div><time>%s</time><h3>%s</h3></div></a>'
+            % (p["slug"], img, html.escape(p["date"]), html.escape(p["title"])))
+
+
+def body_html(paras):
+    out, ul = [], []
+    for para in paras:
+        if para.startswith("<li>"):
+            ul.append(para)
+            continue
+        if ul:
+            out.append("<ul>%s</ul>" % "".join(ul)); ul = []
+        out.append("<p>%s</p>" % para)
+    if ul:
+        out.append("<ul>%s</ul>" % "".join(ul))
+    return "\n".join(out)
+
+
+def load_posts():
+    p = os.path.join(ROOT, "data", "blog.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+
+
+def build_blog(posts):
+    bdir = os.path.join(ROOT, "blog")
+    os.makedirs(bdir, exist_ok=True)
+    cards = "".join(post_card(p, i > 5) for i, p in enumerate(posts))
+    index = ('<section class="page-head"><div class="wrap"><p class="eyebrow">Blog</p><h1>Notes, news and <em>reflections</em></h1>'
+             '<p class="lede">Research updates, training programmes, MycoAsia and the occasional story from the road.</p></div></section>'
+             '<section class="block" style="border-top:0;padding-top:10px"><div class="wrap"><div class="blog-teasers">%s</div></div></section>' % cards)
+    open(os.path.join(bdir, "index.html"), "w", encoding="utf-8", newline="\n").write(
+        shell("Blog · Belle Damodara Shenoy", "Research updates, training programmes, MycoAsia news and reflections by Dr Belle Damodara Shenoy.", SITE + "/blog/", index))
+    for i, p in enumerate(posts):
+        newer = posts[i - 1] if i > 0 else None
+        older = posts[i + 1] if i + 1 < len(posts) else None
+        pager = '<nav class="pager">%s%s</nav>' % (
+            ('<a href="/blog/%s/"><small>&larr; Newer</small>%s</a>' % (newer["slug"], html.escape(newer["title"]))) if newer else "<span></span>",
+            ('<a href="/blog/%s/" style="text-align:right"><small>Older &rarr;</small>%s</a>' % (older["slug"], html.escape(older["title"]))) if older else "<span></span>")
+        fig = ('<figure><img src="/%s" alt=""></figure>' % p["img"]) if p.get("img") and not p.get("img_is_thumb") else ""
+        vid = ('<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="Video" loading="lazy" '
+               'allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' % p["video"]) if p.get("video") else ""
+        art = ('<article class="post wrap"><a class="back" href="/blog/">&larr; All posts</a><h1>%s</h1><time>%s</time>%s%s<div class="body">%s</div>%s</article>'
+               % (html.escape(p["title"]), html.escape(p["date"]), fig, vid, body_html(p["body"]), pager))
+        d = os.path.join(bdir, p["slug"])
+        os.makedirs(d, exist_ok=True)
+        desc = plain(" ".join(p["body"]))[:155]
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(
+            shell(p["title"] + " · Belle Damodara Shenoy", desc, "%s/blog/%s/" % (SITE, p["slug"]), art,
+                  (SITE + "/" + p["img"]) if p.get("img") else None))
+
+
+def build_sitemap(posts):
+    urls = [SITE + "/", SITE + "/blog/"] + ["%s/blog/%s/" % (SITE, p["slug"]) for p in posts]
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % "".join(
+        "  <url><loc>%s</loc></url>\n" % u for u in urls)
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(xml)
+    open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n").write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % SITE)
 
 
 if __name__ == "__main__":
