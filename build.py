@@ -144,6 +144,13 @@ def excluded_dois():
     return {e["doi"].lower() for e in json.load(open(p, encoding="utf-8"))} if os.path.exists(p) else set()
 
 
+def oa_dois():
+    """Papers free to read at the publisher that OpenAlex does not mark as open access:
+    data/open-access-extra.json, a list of {"doi", "note"} (added on the author's word)."""
+    p = os.path.join(ROOT, "data", "open-access-extra.json")
+    return {e["doi"].lower() for e in json.load(open(p, encoding="utf-8"))} if os.path.exists(p) else set()
+
+
 def clean_works(raw):
     out, seen = [], set()
     for w in raw["results"]:
@@ -162,7 +169,7 @@ def clean_works(raw):
         out.append({"title": w["title"], "year": w["publication_year"], "type": w["type"],
                     "venue": src, "doi": w.get("doi") or "", "cites": w.get("cited_by_count", 0), "wid": w["id"].rsplit("/", 1)[-1],
                     "authors": authors_html(w), "lead": is_lead(w),
-                    "oa": published_oa(w)})
+                    "oa": published_oa(w) or (w.get("doi") or "").lower().replace("https://doi.org/", "") in OA_EXTRA})
     for e in extra_works():
         key = re.sub(r"[^a-z]", "", e["title"].lower())[:60]
         if key not in seen:
@@ -180,6 +187,7 @@ def cited_by_url(p):
     return "https://openalex.org/works?filter=cites:%s&sort=publication_year:desc" % p["wid"]
 
 
+OA_EXTRA = oa_dois()
 OA_ICON = ('<svg class="oa" viewBox="0 0 24 36" role="img" aria-label="Open access"><title>Open access</title>'
            '<path d="M7 21V10a5 5 0 0 1 10 0v3" fill="none" stroke="#F68212" stroke-width="3.6" stroke-linecap="round"/>'
            '<circle cx="12" cy="25.5" r="7.5" fill="none" stroke="#F68212" stroke-width="3.6"/>'
