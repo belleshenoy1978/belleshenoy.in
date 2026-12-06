@@ -179,3 +179,4 @@ svg.oa{width:11px;height:16px;vertical-align:-2px;margin-right:7px}
 .oa-key{margin:-6px 0 18px;font-size:13px;color:var(--ink-2)}
 nav a.cvbtn{padding:7px 14px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600}
 nav a.cvbtn:hover{background:var(--ink);color:#fff}
+@media (max-width:520px){nav a.keep:not(.cvbtn){display:none}nav a.cvbtn{margin-left:10px;padding:6px 12px;font-size:13.5px}}
