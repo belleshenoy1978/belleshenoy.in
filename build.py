@@ -88,6 +88,14 @@ def extra_works():
     return out
 
 
+def is_lead(w):
+    """True when Dr Shenoy is first or corresponding author."""
+    for a in w["authorships"]:
+        if (a["author"].get("id") or "").endswith(AUTHOR_ID):
+            return a.get("author_position") == "first" or bool(a.get("is_corresponding"))
+    return False
+
+
 def clean_works(raw):
     out, seen = [], set()
     for w in raw["results"]:
@@ -102,7 +110,7 @@ def clean_works(raw):
             src = "Springer"
         out.append({"title": w["title"], "year": w["publication_year"], "type": w["type"],
                     "venue": src, "doi": w.get("doi") or "", "cites": w.get("cited_by_count", 0),
-                    "authors": authors_html(w)})
+                    "authors": authors_html(w), "lead": is_lead(w)})
     for e in extra_works():
         key = re.sub(r"[^a-z]", "", e["title"].lower())[:60]
         if key not in seen:
@@ -133,7 +141,7 @@ def build():
     works.sort(key=lambda p: (-p["year"], p["title"].lower()))
     years = sorted({p["year"] for p in works}, reverse=True)
     first_year = min(years)
-    featured = sorted(works, key=lambda p: -p["cites"])[:6]
+    featured = sorted((p for p in works if p.get("lead") and p["type"] != "dissertation"), key=lambda p: -p["cites"])[:6]
     groups = []
     for y in years:
         items = "".join(pub_item(p) for p in works if p["year"] == y)
