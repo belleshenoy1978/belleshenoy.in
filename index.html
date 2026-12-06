@@ -169,5 +169,7 @@
   q.addEventListener('input',filt);yr.addEventListener('change',filt);
 })();
 </script>
+<script>/* links to other sites open in a new tab (user, 6 Dec 2026) */
+document.querySelectorAll('a[href]').forEach(function(a){if(a.hostname&&a.hostname!==location.hostname&&!/^(mailto|tel):/.test(a.href)){a.target="_blank";a.rel=((a.rel||"")+" noopener").trim();}});</script>
 </body>
 </html>
