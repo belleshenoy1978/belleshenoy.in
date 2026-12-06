@@ -1,6 +1,7 @@
 """Make an A4 CV (HTML + PDF) from the same data that builds www.belleshenoy.in.
 
     python tools/make_cv.py [output.pdf]
+    python tools/make_cv.py Belle-Shenoy-CV.pdf   # the copy behind the site's "Download CV" button
 
 Publications come from data/openalex-works.json + data/extra-publications.json via build.clean_works(),
 so the CV always matches the website. The PDF is printed with headless Chrome.
@@ -178,6 +179,7 @@ taxonomy and scientific writing.</p>
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     "--allow-file-access-from-files", "--print-to-pdf=" + out_pdf, "file:///" + out_html.replace("\\", "/")],
                    check=True, capture_output=True)
+    os.remove(out_html)  # keep only the PDF
     print(out_pdf, n, "publications")
 
 
