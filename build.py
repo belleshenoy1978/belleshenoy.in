@@ -117,7 +117,7 @@ def clean_works(raw):
         if src.lower().startswith("springer ebooks"):
             src = "Springer"
         out.append({"title": w["title"], "year": w["publication_year"], "type": w["type"],
-                    "venue": src, "doi": w.get("doi") or "", "cites": w.get("cited_by_count", 0),
+                    "venue": src, "doi": w.get("doi") or "", "cites": w.get("cited_by_count", 0), "wid": w["id"].rsplit("/", 1)[-1],
                     "authors": authors_html(w), "lead": is_lead(w)})
     for e in extra_works():
         key = re.sub(r"[^a-z]", "", e["title"].lower())[:60]
@@ -131,9 +131,14 @@ TYPE_LABEL = {"article": "Article", "review": "Review", "book": "Book", "book-ch
               "editorial": "Editorial", "preprint": "Preprint", "dissertation": "PhD thesis"}
 
 
+def cited_by_url(p):
+    """OpenAlex list of the works that cite this paper."""
+    return "https://openalex.org/works?filter=cites:%s&sort=publication_year:desc" % p["wid"]
+
+
 def pub_item(p):
     link = '<a class="doi" href="%s">%s</a>' % (html.escape(p["doi"]), html.escape(p["doi"].replace("https://doi.org/", "doi:"))) if p["doi"] else ""
-    cites = '<span class="cites">%d citations</span>' % p["cites"] if p["cites"] else ""
+    cites = ('<a class="cites" href="%s" title="See the works that cite this paper">%d citation%s &rarr;</a>' % (cited_by_url(p), p["cites"], "" if p["cites"] == 1 else "s")) if p["cites"] and p.get("wid") else ""
     return ('<li class="pub" data-year="%d" data-text="%s"><span class="ptype">%s</span>'
             '<p class="ptitle">%s</p><p class="pauthors">%s</p>'
             '<p class="pmeta"><span class="venue">%s</span> %s %s</p></li>') % (
@@ -155,8 +160,8 @@ def build():
         items = "".join(pub_item(p) for p in works if p["year"] == y)
         groups.append('<section class="year" data-year="%d"><h3>%d</h3><ol>%s</ol></section>' % (y, y, items))
     feat = "".join(
-        '<article class="feat"><p class="fyear">%d &middot; %s</p><h3><a href="%s">%s</a></h3><p class="fcites"><b>%s</b> citations</p></article>'
-        % (p["year"], html.escape(p["venue"]), html.escape(p["doi"]), italicise(p["title"]), format(p["cites"], ","))
+        '<article class="feat"><p class="fyear">%d &middot; %s</p><h3><a href="%s">%s</a></h3><p class="fcites"><a href="%s" title="See the works that cite this paper"><b>%s</b> citations &rarr;</a></p></article>'
+        % (p["year"], html.escape(p["venue"]), html.escape(p["doi"]), italicise(p["title"]), cited_by_url(p), format(p["cites"], ","))
         for p in featured)
     photo = "assets/photo.jpg" if os.path.exists(os.path.join(ROOT, "assets", "photo.jpg")) else ""
     portrait = ('<img class="portrait" src="%s" alt="Belle Damodara Shenoy" width="360" height="360">' % photo) if photo \
@@ -167,6 +172,7 @@ def build():
         "@@PORTRAIT@@": portrait,
         "@@N_WORKS@@": str(stats["works"]),
         "@@N_CITES@@": format(stats["cites"], ","),
+        "@@ALL_CITING@@": "https://openalex.org/works?filter=cites:%s&sort=publication_year:desc" % "|".join(p["wid"] for p in works if p.get("wid") and p["cites"]),
         "@@H@@": str(stats["h"]),
         "@@SINCE@@": str(first_year),
         "@@FEATURED@@": feat,
