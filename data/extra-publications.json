@@ -7,7 +7,11 @@
   "doi": "10.5943/mycosphere/11/1/8",
   "authors": "N.N. Wijayawardene, K.D. Hyde, L.K.T. Al-Ani, L. Tedersoo, D. Haelewaters, … **B.D. Shenoy** … et al.",
   "cites": 850,
-  "openalex": "W3022190721"
+  "openalex": "W3022190721",
+  "oa": true,
+  "author_ids": {
+   "NN Wijayawardene": "A5079404904"
+  }
  },
  {
   "title": "Impact of DNA sequence-data on the taxonomy of anamorphic fungi",
@@ -15,7 +19,15 @@
   "type": "review",
   "venue": "Fungal Diversity 26: 1–54",
   "doi": "",
-  "authors": "**B.D. Shenoy**, R. Jeewon, K.D. Hyde"
+  "authors": "**B.D. Shenoy**, R. Jeewon, K.D. Hyde",
+  "openalex": "W2580315640",
+  "cites": 182,
+  "oa": false,
+  "author_ids": {
+   "B. Mahima Shenoy": "A5017907472",
+   "Rajesh Jeewon": "A5108757359",
+   "KD Hyde": "A5110292792"
+  }
  },
  {
   "title": "Multi-gene genealogies reveal cryptic species Beauveria rudraprayagi sp. nov. from India",
@@ -25,7 +37,11 @@
   "doi": "10.5943/mycosphere/5/6/3",
   "authors": "Y. Agrawal, P. Mual, **B.D. Shenoy**",
   "cites": 34,
-  "openalex": "W2185961662"
+  "openalex": "W2185961662",
+  "oa": true,
+  "author_ids": {
+   "Yamini Agrawal": "A5046234341"
+  }
  },
  {
   "title": "Colletotrichum systematics: past, present and prospects",
@@ -35,7 +51,11 @@
   "doi": "10.5943/mycosphere/si/2c/2",
   "authors": "G. Sharma, **B.D. Shenoy**",
   "cites": 33,
-  "openalex": "W2790850678"
+  "openalex": "W2790850678",
+  "oa": true,
+  "author_ids": {
+   "Gunjan Sharma": "A5047412710"
+  }
  },
  {
   "title": "ITS-based diversity of Colletotrichum from India",
@@ -45,7 +65,11 @@
   "doi": "10.5943/cream/3/2/3",
   "authors": "G. Sharma, A.K. Pinnaka, **B.D. Shenoy**",
   "cites": 45,
-  "openalex": "W2793994938"
+  "openalex": "W2793994938",
+  "oa": true,
+  "author_ids": {
+   "Gunjan Sharma": "A5047412710"
+  }
  },
  {
   "title": "Fungal phylogenetic diversity in estuarine sediments of Gautami Godavari River, Andhra Pradesh, India",
@@ -55,7 +79,11 @@
   "doi": "10.5943/cream/6/4/4",
   "authors": "R. Khandavilli, R. Meena, **B.D. Shenoy**",
   "cites": 5,
-  "openalex": "W2596602296"
+  "openalex": "W2596602296",
+  "oa": true,
+  "author_ids": {
+   "R Khandavilli": "A5065171145"
+  }
  },
  {
   "title": "Mycosphere Essays 19: Recent advances and future challenges in taxonomy of coelomycetous fungi",
@@ -65,7 +93,11 @@
   "doi": "10.5943/mycosphere/8/7/9",
   "authors": "N.N. Wijayawardene, M. Papizadeh, A.J.L. Phillips, D.N. Wanasinghe, D.J. Bhat, H.L.D. Weerahewa, **B.D. Shenoy**, Y. Wang, Y.Q. Huang",
   "cites": 10,
-  "openalex": "W2735298179"
+  "openalex": "W2735298179",
+  "oa": true,
+  "author_ids": {
+   "Nalin N. Wijayawardene": "A5061891071"
+  }
  },
  {
   "title": "Infraspecific diversity of Beauveria bassiana from India based on DNA microsatellite markers",
@@ -75,7 +107,11 @@
   "doi": "10.5943/mycosphere/5/5/4",
   "authors": "Y. Agrawal, P. Mual, **B.D. Shenoy**",
   "cites": 2,
-  "openalex": "W2185422756"
+  "openalex": "W2185422756",
+  "oa": true,
+  "author_ids": {
+   "Yamini Agrawal": "A5046234341"
+  }
  },
  {
   "title": "Discovering and dealing with the unknown aspects of Colletotrichum",
@@ -85,7 +121,11 @@
   "doi": "10.5943/mycosphere/si/2c/10",
   "authors": "R.S. Jayawardena, J.Y. Yan, L. Cai, **B.D. Shenoy**, G. Sharma",
   "cites": 1,
-  "openalex": "W2789239193"
+  "openalex": "W2789239193",
+  "oa": true,
+  "author_ids": {
+   "Ruvishika S. Jayawardena": "A5001351050"
+  }
  },
  {
   "title": "The misuse of artificial intelligence in mycological manuscripts: an editorial perspective",

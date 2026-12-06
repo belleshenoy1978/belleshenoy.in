@@ -38,12 +38,17 @@ def refresh():
     if os.path.exists(p):
         extras = json.load(open(p, encoding="utf-8"))
         for e in extras:
-            if e.get("doi") and not e["doi"].startswith("http"):
+            url = ("https://api.openalex.org/works/doi:" + e["doi"]) if e.get("doi") and not e["doi"].startswith("http") \
+                else ("https://api.openalex.org/works/" + e["openalex"]) if e.get("openalex") else None
+            if url:
                 try:
-                    w = get("https://api.openalex.org/works/doi:" + e["doi"])
+                    w = get(url)
                     e["cites"], e["openalex"] = w.get("cited_by_count", 0), w["id"].rsplit("/", 1)[-1]
+                    e["oa"] = published_oa(w)
+                    e["author_ids"] = {a["author"]["display_name"]: a["author"]["id"].rsplit("/", 1)[-1]
+                                       for a in w.get("authorships", []) if a["author"].get("id")}
                 except Exception as ex:
-                    print("OpenAlex lookup failed for", e["doi"], ex)
+                    print("OpenAlex lookup failed for", url, ex)
         json.dump(extras, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
@@ -74,8 +79,12 @@ def authors_html(w):
     names = []
     for a in w["authorships"]:
         n = html.escape(short_name(a["author"]["display_name"]))
-        if (a["author"].get("id") or "").endswith(AUTHOR_ID):
+        aid = (a["author"].get("id") or "").rsplit("/", 1)[-1]
+        if aid == AUTHOR_ID:
             n = "<b>%s</b>" % n
+        elif aid:
+            n = '<a class="au" href="https://openalex.org/authors/%s" title="%s on OpenAlex">%s</a>' % (
+                aid, html.escape(a["author"]["display_name"]), n)
         names.append(n)
     if len(names) > 8:
         mine = [n for n in names if n.startswith("<b>")]
@@ -84,6 +93,23 @@ def authors_html(w):
             shown += ["&hellip;", mine[0]]
         return ", ".join(shown) + " <span class=\"etal\">+ %d co-authors</span>" % (len(names) - len(shown) + (1 if "&hellip;" in shown else 0))
     return ", ".join(names)
+
+
+def published_oa(w):
+    """Open access only if the published version is free to read (a free preprint does not count)."""
+    return any(l.get("is_oa") and l.get("version") in ("publishedVersion", None) and (l.get("source") or {}).get("type") != "repository"
+               for l in w.get("locations", [])) if (w.get("open_access") or {}).get("is_oa") else False
+
+
+def link_extra_authors(au, ids):
+    """Link co-author names (plain text) to OpenAlex profiles when exactly one authorship shares the surname."""
+    def one(name):
+        if not name or name.startswith("<b>"):
+            return name
+        sur = re.split(r"[\s.]+", name.strip())[-1].lower()
+        hit = [i for dn, i in ids.items() if dn.split()[-1].lower() == sur and i != AUTHOR_ID]
+        return ('<a class="au" href="https://openalex.org/authors/%s">%s</a>' % (hit[0], name)) if len(hit) == 1 else name
+    return ", ".join(one(x.strip()) for x in au.split(", "))
 
 
 def extra_works():
@@ -95,10 +121,11 @@ def extra_works():
     out = []
     for e in json.load(open(p, encoding="utf-8")):
         au = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(e.get("authors", "")))
+        au = link_extra_authors(au, e.get("author_ids") or {})
         doi = e.get("doi", "")
         out.append({"title": e["title"], "year": int(e["year"]), "type": e.get("type", "article"),
                     "venue": e.get("venue", ""), "doi": ("https://doi.org/" + doi) if doi and not doi.startswith("http") else doi,
-                    "cites": e.get("cites") or 0, "wid": e.get("openalex", ""), "authors": au,
+                    "cites": e.get("cites") or 0, "wid": e.get("openalex", ""), "authors": au, "oa": bool(e.get("oa")),
                     "lead": au.startswith("<b>")})
     return out
 
@@ -134,7 +161,8 @@ def clean_works(raw):
         src = VENUE_FIX.get(w["id"].rsplit("/", 1)[-1], src)
         out.append({"title": w["title"], "year": w["publication_year"], "type": w["type"],
                     "venue": src, "doi": w.get("doi") or "", "cites": w.get("cited_by_count", 0), "wid": w["id"].rsplit("/", 1)[-1],
-                    "authors": authors_html(w), "lead": is_lead(w)})
+                    "authors": authors_html(w), "lead": is_lead(w),
+                    "oa": published_oa(w)})
     for e in extra_works():
         key = re.sub(r"[^a-z]", "", e["title"].lower())[:60]
         if key not in seen:
@@ -152,6 +180,10 @@ def cited_by_url(p):
     return "https://openalex.org/works?filter=cites:%s&sort=publication_year:desc" % p["wid"]
 
 
+OA_ICON = ('<svg class="oa" viewBox="0 0 24 36" role="img" aria-label="Open access"><title>Open access</title>'
+           '<path d="M7 21V10a5 5 0 0 1 10 0v3" fill="none" stroke="#F68212" stroke-width="3.6" stroke-linecap="round"/>'
+           '<circle cx="12" cy="25.5" r="7.5" fill="none" stroke="#F68212" stroke-width="3.6"/>'
+           '<circle cx="12" cy="25.5" r="2.6" fill="#F68212"/></svg>')
 HOSTED = json.load(open(os.path.join(ROOT, "data", "hosted-pdfs.json"), encoding="utf-8"))
 
 
@@ -170,11 +202,12 @@ def pub_item(p):
     pdf = ('<a class="pdfdl" href="/papers/%s" download title="Download the published PDF (open access, %s)">PDF &darr;</a>'
            '<span class="lic">%s</span>' % (h["file"], h["licence"], h["licence"])) if h else ""
     cites = ('<a class="cites" href="%s" title="See the works that cite this paper">%d citation%s &rarr;</a>' % (cited_by_url(p), p["cites"], "" if p["cites"] == 1 else "s")) if p["cites"] and p.get("wid") else ""
-    return ('<li class="pub" data-year="%d" data-text="%s"><span class="ptype">%s</span>'
-            '<p class="ptitle">%s</p><p class="pauthors">%s</p>'
+    oa = OA_ICON if (p.get("oa") or h) else ""
+    return ('<li class="pub%s" data-year="%d" data-text="%s"><span class="ptype">%s</span>'
+            '<p class="ptitle">%s%s</p><p class="pauthors">%s</p>'
             '<p class="pmeta"><span class="venue">%s</span> %s %s %s</p></li>') % (
-        p["year"], html.escape((p["title"] + " " + p["venue"]).lower()), TYPE_LABEL.get(p["type"], "Work"),
-        italicise(p["title"]), p["authors"], html.escape(p["venue"]), link, cites, pdf)
+        " is-oa" if oa else "", p["year"], html.escape((p["title"] + " " + p["venue"]).lower()), TYPE_LABEL.get(p["type"], "Work"),
+        oa, italicise(p["title"]), p["authors"], html.escape(p["venue"]), link, cites, pdf)
 
 
 def build():
@@ -195,7 +228,7 @@ def build():
         groups.append('<section class="year" data-year="%d"><h3>%d</h3><ol>%s</ol></section>' % (y, y, items))
     feat = "".join(
         '<article class="feat"><p class="fyear">%d &middot; %s</p><h3><a href="%s">%s</a></h3><p class="fcites"><a href="%s" title="See the works that cite this paper"><b>%s</b> citations &rarr;</a></p></article>'
-        % (p["year"], html.escape(p["venue"]), html.escape(p["doi"]), italicise(p["title"]), cited_by_url(p), format(p["cites"], ","))
+        % (p["year"], html.escape(p["venue"]), html.escape(p["doi"] or ("https://openalex.org/" + p["wid"])), italicise(p["title"]), cited_by_url(p), format(p["cites"], ","))
         for p in featured)
     photo = "assets/photo.jpg" if os.path.exists(os.path.join(ROOT, "assets", "photo.jpg")) else ""
     portrait = ('<img class="portrait" src="%s" alt="Belle Damodara Shenoy" width="360" height="360">' % photo) if photo \
