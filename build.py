@@ -33,6 +33,17 @@ def refresh():
     author = get("https://api.openalex.org/authors/" + AUTHOR_ID)
     json.dump(works, open(os.path.join(ROOT, "data", "openalex-works.json"), "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(author, open(os.path.join(ROOT, "data", "openalex-author.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    p = os.path.join(ROOT, "data", "extra-publications.json")
+    if os.path.exists(p):
+        extras = json.load(open(p, encoding="utf-8"))
+        for e in extras:
+            if e.get("doi"):
+                try:
+                    w = get("https://api.openalex.org/works/doi:" + e["doi"])
+                    e["cites"], e["openalex"] = w.get("cited_by_count", 0), w["id"].rsplit("/", 1)[-1]
+                except Exception as ex:
+                    print("OpenAlex lookup failed for", e["doi"], ex)
+        json.dump(extras, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def italicise(title):
@@ -83,8 +94,11 @@ def extra_works():
     out = []
     for e in json.load(open(p, encoding="utf-8")):
         au = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(e.get("authors", "")))
+        doi = e.get("doi", "")
         out.append({"title": e["title"], "year": int(e["year"]), "type": e.get("type", "article"),
-                    "venue": e.get("venue", ""), "doi": e.get("doi", ""), "cites": 0, "authors": au})
+                    "venue": e.get("venue", ""), "doi": ("https://doi.org/" + doi) if doi and not doi.startswith("http") else doi,
+                    "cites": e.get("cites") or 0, "wid": e.get("openalex", ""), "authors": au,
+                    "lead": au.startswith("<b>")})
     return out
 
 
@@ -150,7 +164,8 @@ def build():
     posts = load_posts()
     works = clean_works(json.load(open(os.path.join(ROOT, "data", "openalex-works.json"), encoding="utf-8")))
     author = json.load(open(os.path.join(ROOT, "data", "openalex-author.json"), encoding="utf-8"))
-    stats = {"works": len(works), "cites": author["cited_by_count"], "h": author["summary_stats"]["h_index"]}
+    counts = sorted((p["cites"] for p in works), reverse=True)
+    stats = {"works": len(works), "cites": sum(counts), "h": sum(1 for i, c in enumerate(counts, 1) if c >= i)}
     works.sort(key=lambda p: (-p["year"], p["title"].lower()))
     years = sorted({p["year"] for p in works}, reverse=True)
     first_year = min(years)

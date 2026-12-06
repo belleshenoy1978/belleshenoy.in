@@ -1,1 +1,122 @@
-[]
+[
+ {
+  "title": "Outline of Fungi and fungus-like taxa",
+  "year": 2020,
+  "type": "article",
+  "venue": "Mycosphere",
+  "doi": "10.5943/mycosphere/11/1/8",
+  "authors": "N.N. Wijayawardene, K.D. Hyde, L.K.T. Al-Ani, L. Tedersoo, D. Haelewaters, … **B.D. Shenoy** … et al.",
+  "cites": 850,
+  "openalex": "W3022190721"
+ },
+ {
+  "title": "Impact of DNA sequence-data on the taxonomy of anamorphic fungi",
+  "year": 2007,
+  "type": "review",
+  "venue": "Fungal Diversity 26: 1–54",
+  "doi": "",
+  "authors": "**B.D. Shenoy**, R. Jeewon, K.D. Hyde"
+ },
+ {
+  "title": "Multi-gene genealogies reveal cryptic species Beauveria rudraprayagi sp. nov. from India",
+  "year": 2014,
+  "type": "article",
+  "venue": "Mycosphere",
+  "doi": "10.5943/mycosphere/5/6/3",
+  "authors": "Y. Agrawal, P. Mual, **B.D. Shenoy**",
+  "cites": 34,
+  "openalex": "W2185961662"
+ },
+ {
+  "title": "Colletotrichum systematics: past, present and prospects",
+  "year": 2016,
+  "type": "review",
+  "venue": "Mycosphere",
+  "doi": "10.5943/mycosphere/si/2c/2",
+  "authors": "G. Sharma, **B.D. Shenoy**",
+  "cites": 33,
+  "openalex": "W2790850678"
+ },
+ {
+  "title": "ITS-based diversity of Colletotrichum from India",
+  "year": 2013,
+  "type": "article",
+  "venue": "Current Research in Environmental & Applied Mycology",
+  "doi": "10.5943/cream/3/2/3",
+  "authors": "G. Sharma, A.K. Pinnaka, **B.D. Shenoy**",
+  "cites": 45,
+  "openalex": "W2793994938"
+ },
+ {
+  "title": "Fungal phylogenetic diversity in estuarine sediments of Gautami Godavari River, Andhra Pradesh, India",
+  "year": 2016,
+  "type": "article",
+  "venue": "Current Research in Environmental & Applied Mycology",
+  "doi": "10.5943/cream/6/4/4",
+  "authors": "R. Khandavilli, R. Meena, **B.D. Shenoy**",
+  "cites": 5,
+  "openalex": "W2596602296"
+ },
+ {
+  "title": "Mycosphere Essays 19: Recent advances and future challenges in taxonomy of coelomycetous fungi",
+  "year": 2017,
+  "type": "review",
+  "venue": "Mycosphere",
+  "doi": "10.5943/mycosphere/8/7/9",
+  "authors": "N.N. Wijayawardene, M. Papizadeh, A.J.L. Phillips, D.N. Wanasinghe, D.J. Bhat, H.L.D. Weerahewa, **B.D. Shenoy**, Y. Wang, Y.Q. Huang",
+  "cites": 10,
+  "openalex": "W2735298179"
+ },
+ {
+  "title": "Infraspecific diversity of Beauveria bassiana from India based on DNA microsatellite markers",
+  "year": 2014,
+  "type": "article",
+  "venue": "Mycosphere",
+  "doi": "10.5943/mycosphere/5/5/4",
+  "authors": "Y. Agrawal, P. Mual, **B.D. Shenoy**",
+  "cites": 2,
+  "openalex": "W2185422756"
+ },
+ {
+  "title": "Discovering and dealing with the unknown aspects of Colletotrichum",
+  "year": 2016,
+  "type": "editorial",
+  "venue": "Mycosphere",
+  "doi": "10.5943/mycosphere/si/2c/10",
+  "authors": "R.S. Jayawardena, J.Y. Yan, L. Cai, **B.D. Shenoy**, G. Sharma",
+  "cites": 1,
+  "openalex": "W2789239193"
+ },
+ {
+  "title": "The misuse of artificial intelligence in mycological manuscripts: an editorial perspective",
+  "year": 2025,
+  "type": "editorial",
+  "venue": "MycoIndia 2(1): 1–2",
+  "doi": "",
+  "authors": "**B.D. Shenoy**"
+ },
+ {
+  "title": "Insights on marine fungal research in India",
+  "year": 2024,
+  "type": "article",
+  "venue": "MycoIndia 2024 (04): 1–7",
+  "doi": "",
+  "authors": "R. Sharma, **B.D. Shenoy**, K.R. Sridhar"
+ },
+ {
+  "title": "Fungal taxonomy: are we casual about species identification?",
+  "year": 2024,
+  "type": "article",
+  "venue": "MycoIndia 2024 (02): 1–4",
+  "doi": "",
+  "authors": "R. Sharma, **B.D. Shenoy**"
+ },
+ {
+  "title": "MycoIndia: advancing academic insights into Indian mycology",
+  "year": 2024,
+  "type": "editorial",
+  "venue": "MycoIndia 2024 (01): 1–5",
+  "doi": "",
+  "authors": "K.R. Sridhar, **B.D. Shenoy**, R. Sharma"
+ }
+]
