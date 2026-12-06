@@ -250,6 +250,7 @@ def build():
         "@@ORCID@@": ORCID,
         "@@AUTHOR_ID@@": AUTHOR_ID,
         "@@SITE@@": SITE,
+        "@@CSS_VER@@": css_ver(),
     }.items():
         page = page.replace(k, v)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
@@ -265,6 +266,11 @@ NAV = ('<a href="/#about">About</a><a href="/#research">Research</a><a href="/#p
 
 GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-QX16ZXV3LH"></script>\n'
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QX16ZXV3LH');</script>")
+
+
+def css_ver():
+    import hashlib
+    return hashlib.md5(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]
 
 
 def shell(title, desc, canonical, body, image=None):
@@ -287,7 +293,7 @@ def shell(title, desc, canonical, body, image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={css_ver()}">
 </head>
 <body>
 <header class="top scrolled"><div class="wrap bar"><a class="mark" href="/">Belle <span>D.</span> Shenoy</a><nav>{NAV}</nav></div></header>
@@ -404,7 +410,7 @@ def build_visitors():
   <figure class="world-map">
     <svg viewBox="0 0 {int(world['width'])} {int(world['height'])}" role="img" aria-labelledby="map-title">
       <title id="map-title">World map with a dot for each country visitors came from</title>
-      <g class="land">{land}</g><g class="dots"></g>
+      <g class="land" fill="#d5e3e6" stroke="#d5e3e6">{land}</g><g class="dots" fill="#13808a" stroke="#fff"></g>
     </svg>
     <figcaption class="map-legend">Each dot is a country visitors came from; bigger dots, more visitors.</figcaption>
   </figure>
