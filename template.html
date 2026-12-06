@@ -119,6 +119,15 @@ h2{font:500 clamp(30px,3.6vw,44px)/1.12 var(--serif);letter-spacing:-.015em;marg
 .doi{margin-left:8px}
 .cites{margin-left:8px;color:#7b8ba0}
 .pubnote{font-size:13px;color:var(--ink-2);margin-top:20px}
+/* teaching & mentoring */
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+.item h3{font:500 20px/1.3 var(--serif);margin:0 0 8px}
+.item p{margin:0;color:var(--ink-2);font-size:15.5px}
+.note{margin-top:28px;max-width:46em;font-size:16.5px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.prose .note{margin-top:26px}
+.chips li{background:var(--foam);color:var(--sea-dk);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:500}
 /* contact */
 .contact{background:var(--ink);color:#fff;border-radius:24px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;position:relative;overflow:hidden}
 .contact h2{color:#fff}
@@ -137,7 +146,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .hero .wrap,.head,.contact{grid-template-columns:1fr}
   .portrait{margin:0 auto;width:240px;height:240px;max-width:none;grid-row:1;align-self:center}
   .hero .wrap>*{min-width:0}
-  .themes,.projects{grid-template-columns:1fr}
+  .themes,.projects,.cols{grid-template-columns:1fr}
   .feats{grid-template-columns:1fr 1fr}
   nav a:not(.keep){display:none}
   .contact{padding:36px 26px}
@@ -149,7 +158,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <header class="top" id="top">
   <div class="wrap bar">
     <a class="mark" href="#top">Belle <span>D.</span> Shenoy</a>
-    <nav><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a class="keep" href="#publications">Publications</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a class="keep" href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#mentoring">Students</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -240,6 +249,32 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
     <div id="pubs">@@PUBS@@</div>
     <p class="pubnote">Publication list and citation counts from <a href="https://openalex.org/@@AUTHOR_ID@@">OpenAlex</a>, @@ASOF@@.</p>
+  </div>
+</section>
+
+<section class="block reveal" id="teaching">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Teaching &amp; Training</p><h2>Building skills in mycology and molecular phylogenetics</h2></div>
+    <div class="head"><span></span><div class="prose"><p>Dr Shenoy is actively engaged in scientific training, capacity building and academic mentoring, with emphasis on practical competence in mycology, molecular phylogenetics and fungal systematics. The training is designed to equip students, researchers and early-career scientists to apply contemporary approaches to fungal identification, molecular analysis and evolutionary interpretation.</p></div></div>
+    <div class="cols">
+      <article class="item"><h3>Molecular phylogenetic analysis</h3><p>DNA sequence analysis, multiple sequence alignment, phylogenetic tree reconstruction and the interpretation of evolutionary relationships.</p></article>
+      <article class="item"><h3>Fungal identification and taxonomy</h3><p>Morphological and molecular approaches to the identification, classification and taxonomic interpretation of fungi.</p></article>
+      <article class="item"><h3>DNA barcoding</h3><p>Molecular markers, sequence comparison, database searches and DNA-based identification of fungi.</p></article>
+      <article class="item"><h3>Scientific research and communication</h3><p>Scientific writing, presentation of research, interpretation of results and the effective communication of findings.</p></article>
+    </div>
+    <p class="note">Dr Shenoy contributes to workshops, hands-on training sessions and skill-development programmes that combine laboratory work, computational analysis and interactive academic sessions, and takes part in outreach activities that introduce students and teachers to biodiversity research and laboratory methods.</p>
+  </div>
+</section>
+
+<section class="block reveal" id="mentoring">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Students &amp; Collaborators</p><h2>Academic mentorship and scientific collaboration</h2></div>
+    <div class="head"><span></span><div class="prose">
+      <p>Research benefits from collaboration, critical discussion and the exchange of ideas across disciplines and institutions. Dr Shenoy supports students and early-career researchers in developing scientific reasoning, sound research methodology and skills in molecular and phylogenetic analysis; mentoring may involve research planning, interpretation of sequence data, taxonomic investigation, scientific writing and the presentation of findings.</p>
+      <p>Collaborative research is welcome in the following areas:</p>
+      <ul class="chips"><li>Fungal diversity and taxonomy</li><li>Molecular phylogenetics and fungal systematics</li><li>DNA barcoding and sequence-based identification</li><li>Integrative taxonomy</li><li>Evolutionary relationships among fungi</li></ul>
+      <p class="note">Students and researchers interested in developing a collaborative project in fungal systematics or molecular phylogenetics may write to Dr Shenoy with a brief description of their research interests and the proposed area of work.</p>
+    </div></div>
   </div>
 </section>
 
