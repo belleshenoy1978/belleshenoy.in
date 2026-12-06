@@ -18,7 +18,8 @@ ORCID = "0000-0002-4146-5176"
 SITE = "https://www.belleshenoy.in"
 
 # Scientific names to set in italics (genus names; an epithet that follows is italicised with it)
-GENERA = ("Colletotrichum Candida Vibrio Neodevriesia Sporidesmium Echinosphaeria Vermiculariopsiella "
+VENUE_FIX = {"W3099145082": "Fungal Diversity 27: 197–211"}  # OpenAlex lacks the journal
+GENERA = ("Paliphora Polyschema Rattania Spadicoides Colletotrichum Candida Vibrio Neodevriesia Sporidesmium Echinosphaeria Vermiculariopsiella "
           "Pseudohalonectria Oxydothis Chalara Sorocybe Caliciopsis Exiguobacterium Bahusutrabeeja "
           "Diplococcium Natarajania Mangifera Geotrichum Pleurotus Metarhizium Beauveria").split()
 NOT_EPITHET = set("sp spp nov and are from causing using species complex associated with in of involved can "
@@ -130,6 +131,7 @@ def clean_works(raw):
         src = ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or ""
         if src.lower().startswith("springer ebooks"):
             src = "Springer"
+        src = VENUE_FIX.get(w["id"].rsplit("/", 1)[-1], src)
         out.append({"title": w["title"], "year": w["publication_year"], "type": w["type"],
                     "venue": src, "doi": w.get("doi") or "", "cites": w.get("cited_by_count", 0), "wid": w["id"].rsplit("/", 1)[-1],
                     "authors": authors_html(w), "lead": is_lead(w)})
@@ -150,14 +152,29 @@ def cited_by_url(p):
     return "https://openalex.org/works?filter=cites:%s&sort=publication_year:desc" % p["wid"]
 
 
+HOSTED = json.load(open(os.path.join(ROOT, "data", "hosted-pdfs.json"), encoding="utf-8"))
+
+
+def hosted_pdf(p):
+    """Open-access PDF kept on this site (data/hosted-pdfs.json), matched by the start of the title."""
+    t = re.sub(r"<[^>]+>", "", p["title"]).lower().replace("“", "").replace("”", "").replace('"', "")
+    for h in HOSTED:
+        if h["title"] in t:
+            return h
+    return None
+
+
 def pub_item(p):
     link = '<a class="doi" href="%s">%s</a>' % (html.escape(p["doi"]), html.escape(p["doi"].replace("https://doi.org/", "doi:")) if "doi.org/" in p["doi"] else ("PDF" if p["doi"].lower().endswith(".pdf") else re.sub(r"^https?://(www\.)?", "", p["doi"]).rstrip("/"))) if p["doi"] else ""
+    h = hosted_pdf(p)
+    pdf = ('<a class="pdfdl" href="/papers/%s" download title="Download the published PDF (open access, %s)">PDF &darr;</a>'
+           '<span class="lic">%s</span>' % (h["file"], h["licence"], h["licence"])) if h else ""
     cites = ('<a class="cites" href="%s" title="See the works that cite this paper">%d citation%s &rarr;</a>' % (cited_by_url(p), p["cites"], "" if p["cites"] == 1 else "s")) if p["cites"] and p.get("wid") else ""
     return ('<li class="pub" data-year="%d" data-text="%s"><span class="ptype">%s</span>'
             '<p class="ptitle">%s</p><p class="pauthors">%s</p>'
-            '<p class="pmeta"><span class="venue">%s</span> %s %s</p></li>') % (
+            '<p class="pmeta"><span class="venue">%s</span> %s %s %s</p></li>') % (
         p["year"], html.escape((p["title"] + " " + p["venue"]).lower()), TYPE_LABEL.get(p["type"], "Work"),
-        italicise(p["title"]), p["authors"], html.escape(p["venue"]), link, cites)
+        italicise(p["title"]), p["authors"], html.escape(p["venue"]), link, cites, pdf)
 
 
 def build():
