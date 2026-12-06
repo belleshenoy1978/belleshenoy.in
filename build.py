@@ -37,7 +37,7 @@ def refresh():
     if os.path.exists(p):
         extras = json.load(open(p, encoding="utf-8"))
         for e in extras:
-            if e.get("doi"):
+            if e.get("doi") and not e["doi"].startswith("http"):
                 try:
                     w = get("https://api.openalex.org/works/doi:" + e["doi"])
                     e["cites"], e["openalex"] = w.get("cited_by_count", 0), w["id"].rsplit("/", 1)[-1]
