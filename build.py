@@ -199,7 +199,7 @@ OA_ICON = ('<svg class="oa" viewBox="0 0 24 36" role="img" aria-label="Open acce
            '<circle cx="12" cy="25.5" r="7.5" fill="none" stroke="#F68212" stroke-width="3.6"/>'
            '<circle cx="12" cy="25.5" r="2.6" fill="#F68212"/></svg>')
 def pub_item(p):
-    link = '<a class="doi" href="%s">%s</a>' % (html.escape(p["doi"]), html.escape(p["doi"].replace("https://doi.org/", "doi:")) if "doi.org/" in p["doi"] else ("PDF" if p["doi"].lower().endswith(".pdf") else re.sub(r"^https?://(www\.)?", "", p["doi"]).rstrip("/"))) if p["doi"] else ""
+    link = '<a class="doi" href="%s">%s</a>' % (html.escape(p["doi"]), html.escape(p["doi"].replace("https://doi.org/", "doi:")) if "doi.org/" in p["doi"] else ("PDF" if p["doi"].lower().endswith(".pdf") else "ResearchGate" if "researchgate.net" in p["doi"] else re.sub(r"^https?://(www\.)?", "", p["doi"]).rstrip("/"))) if p["doi"] else ""
     cites = ('<a class="cites" href="%s" title="See the works that cite this paper">%d citation%s &rarr;</a>' % (cited_by_url(p), p["cites"], "" if p["cites"] == 1 else "s")) if p["cites"] and p.get("wid") else ""
     oa = OA_ICON if p.get("oa") else ""
     return ('<li class="pub%s" data-year="%d" data-text="%s"><span class="ptype">%s</span>'
