@@ -184,30 +184,15 @@ OA_ICON = ('<svg class="oa" viewBox="0 0 24 36" role="img" aria-label="Open acce
            '<path d="M7 21V10a5 5 0 0 1 10 0v3" fill="none" stroke="#F68212" stroke-width="3.6" stroke-linecap="round"/>'
            '<circle cx="12" cy="25.5" r="7.5" fill="none" stroke="#F68212" stroke-width="3.6"/>'
            '<circle cx="12" cy="25.5" r="2.6" fill="#F68212"/></svg>')
-HOSTED = json.load(open(os.path.join(ROOT, "data", "hosted-pdfs.json"), encoding="utf-8"))
-
-
-def hosted_pdf(p):
-    """Open-access PDF kept on this site (data/hosted-pdfs.json), matched by the start of the title."""
-    t = re.sub(r"<[^>]+>", "", p["title"]).lower().replace("“", "").replace("”", "").replace('"', "")
-    for h in HOSTED:
-        if h["title"] in t:
-            return h
-    return None
-
-
 def pub_item(p):
     link = '<a class="doi" href="%s">%s</a>' % (html.escape(p["doi"]), html.escape(p["doi"].replace("https://doi.org/", "doi:")) if "doi.org/" in p["doi"] else ("PDF" if p["doi"].lower().endswith(".pdf") else re.sub(r"^https?://(www\.)?", "", p["doi"]).rstrip("/"))) if p["doi"] else ""
-    h = hosted_pdf(p)
-    pdf = ('<a class="pdfdl" href="/papers/%s" download title="Download the published PDF (open access, %s)">PDF &darr;</a>'
-           '<span class="lic">%s</span>' % (h["file"], h["licence"], h["licence"])) if h else ""
     cites = ('<a class="cites" href="%s" title="See the works that cite this paper">%d citation%s &rarr;</a>' % (cited_by_url(p), p["cites"], "" if p["cites"] == 1 else "s")) if p["cites"] and p.get("wid") else ""
-    oa = OA_ICON if (p.get("oa") or h) else ""
+    oa = OA_ICON if p.get("oa") else ""
     return ('<li class="pub%s" data-year="%d" data-text="%s"><span class="ptype">%s</span>'
             '<p class="ptitle">%s%s</p><p class="pauthors">%s</p>'
-            '<p class="pmeta"><span class="venue">%s</span> %s %s %s</p></li>') % (
+            '<p class="pmeta"><span class="venue">%s</span> %s %s</p></li>') % (
         " is-oa" if oa else "", p["year"], html.escape((p["title"] + " " + p["venue"]).lower()), TYPE_LABEL.get(p["type"], "Work"),
-        oa, italicise(p["title"]), p["authors"], html.escape(p["venue"]), link, cites, pdf)
+        oa, italicise(p["title"]), p["authors"], html.escape(p["venue"]), link, cites)
 
 
 def build():

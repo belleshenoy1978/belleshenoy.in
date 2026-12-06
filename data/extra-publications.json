@@ -133,7 +133,8 @@
   "type": "editorial",
   "venue": "MycoIndia 2(1): 1–2",
   "doi": "https://www.mycoindia.org/articles",
-  "authors": "**B.D. Shenoy**"
+  "authors": "**B.D. Shenoy**",
+  "oa": true
  },
  {
   "title": "Insights on marine fungal research in India",
@@ -141,7 +142,8 @@
   "type": "article",
   "venue": "MycoIndia 2024/04",
   "doi": "https://www.mycoindia.org/articles",
-  "authors": "R. Sharma, **B.D. Shenoy**, K.R. Sridhar"
+  "authors": "R. Sharma, **B.D. Shenoy**, K.R. Sridhar",
+  "oa": true
  },
  {
   "title": "Fungal taxonomy: are we casual about species identification?",
@@ -149,7 +151,8 @@
   "type": "article",
   "venue": "MycoIndia 2024/02",
   "doi": "https://www.mycoindia.org/articles",
-  "authors": "R. Sharma, **B.D. Shenoy**"
+  "authors": "R. Sharma, **B.D. Shenoy**",
+  "oa": true
  },
  {
   "title": "MycoIndia: advancing academic insights into Indian mycology",
@@ -157,7 +160,8 @@
   "type": "editorial",
   "venue": "MycoIndia 2024/01",
   "doi": "https://www.mycoindia.org/articles",
-  "authors": "K.R. Sridhar, **B.D. Shenoy**, R. Sharma"
+  "authors": "K.R. Sridhar, **B.D. Shenoy**, R. Sharma",
+  "oa": true
  },
  {
   "title": "Detection and molecular characterization of outdoor fungi from the coastal city of Visakhapatnam, India",
@@ -181,6 +185,7 @@
   "type": "article",
   "venue": "MycoIndia 2(1): 3–7",
   "doi": "https://www.mycoindia.org/articles",
-  "authors": "R. Sharma, **B.D. Shenoy**"
+  "authors": "R. Sharma, **B.D. Shenoy**",
+  "oa": true
  }
 ]
