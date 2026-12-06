@@ -153,3 +153,4 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .pager small{display:block;color:var(--ink-2);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:900px){.blog-teasers{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.blog-teasers{grid-template-columns:1fr}}
+.facts div:last-child:nth-child(odd){grid-column:1/-1}
