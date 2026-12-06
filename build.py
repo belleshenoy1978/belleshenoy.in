@@ -18,7 +18,9 @@ ORCID = "0000-0002-4146-5176"
 SITE = "https://www.belleshenoy.in"
 
 # Scientific names to set in italics (genus names; an epithet that follows is italicised with it)
-VENUE_FIX = {"W3099145082": "Fungal Diversity 27: 197–211"}  # OpenAlex lacks the journal
+VENUE_FIX = {"W3099145082": "Fungal Diversity 27: 197–211",  # OpenAlex lacks the journal
+             "W2841642689": "Mycosphere 1: 65–72"}
+LINK_FIX = {"W2841642689": "https://www.mycosphere.org/pdf/MC1_7.pdf"}  # no DOI: link the publisher's PDF
 GENERA = ("Paliphora Polyschema Rattania Spadicoides Colletotrichum Candida Vibrio Neodevriesia Sporidesmium Echinosphaeria Vermiculariopsiella "
           "Pseudohalonectria Oxydothis Chalara Sorocybe Caliciopsis Exiguobacterium Bahusutrabeeja "
           "Diplococcium Natarajania Mangifera Geotrichum Pleurotus Metarhizium Beauveria").split()
@@ -125,7 +127,7 @@ def extra_works():
         doi = e.get("doi", "")
         out.append({"title": e["title"], "year": int(e["year"]), "type": e.get("type", "article"),
                     "venue": e.get("venue", ""), "doi": ("https://doi.org/" + doi) if doi and not doi.startswith("http") else doi,
-                    "cites": e.get("cites") or 0, "wid": e.get("openalex", ""), "authors": au, "oa": bool(e.get("oa")),
+                    "cites": e.get("cites") or 0, "wid": e.get("openalex", ""), "authors": au, "oa": bool(e.get("oa")) or (e.get("openalex") or "-").lower() in OA_EXTRA,
                     "lead": au.startswith("<b>")})
     return out
 
@@ -148,7 +150,7 @@ def oa_dois():
     """Papers free to read at the publisher that OpenAlex does not mark as open access:
     data/open-access-extra.json, a list of {"doi", "note"} (added on the author's word)."""
     p = os.path.join(ROOT, "data", "open-access-extra.json")
-    return {e["doi"].lower() for e in json.load(open(p, encoding="utf-8"))} if os.path.exists(p) else set()
+    return {(e.get("doi") or e.get("openalex")).lower() for e in json.load(open(p, encoding="utf-8"))} if os.path.exists(p) else set()
 
 
 def clean_works(raw):
@@ -167,9 +169,10 @@ def clean_works(raw):
             src = "Springer"
         src = VENUE_FIX.get(w["id"].rsplit("/", 1)[-1], src)
         out.append({"title": w["title"], "year": w["publication_year"], "type": w["type"],
-                    "venue": src, "doi": w.get("doi") or "", "cites": w.get("cited_by_count", 0), "wid": w["id"].rsplit("/", 1)[-1],
+                    "venue": src, "doi": w.get("doi") or LINK_FIX.get(w["id"].rsplit("/", 1)[-1], ""), "cites": w.get("cited_by_count", 0), "wid": w["id"].rsplit("/", 1)[-1],
                     "authors": authors_html(w), "lead": is_lead(w),
-                    "oa": published_oa(w) or (w.get("doi") or "").lower().replace("https://doi.org/", "") in OA_EXTRA})
+                    "oa": published_oa(w) or (w.get("doi") or "").lower().replace("https://doi.org/", "") in OA_EXTRA
+                    or w["id"].rsplit("/", 1)[-1].lower() in OA_EXTRA})
     for e in extra_works():
         key = re.sub(r"[^a-z]", "", e["title"].lower())[:60]
         if key not in seen:
