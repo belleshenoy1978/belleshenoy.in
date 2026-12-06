@@ -96,10 +96,18 @@ def is_lead(w):
     return False
 
 
+def excluded_dois():
+    """DOIs to leave off the site: data/exclude-publications.json, a list of {"doi", "why"}."""
+    p = os.path.join(ROOT, "data", "exclude-publications.json")
+    return {e["doi"].lower() for e in json.load(open(p, encoding="utf-8"))} if os.path.exists(p) else set()
+
+
 def clean_works(raw):
     out, seen = [], set()
     for w in raw["results"]:
         if w["type"] in ("dataset", "peer-review", "paratext", "preprint", "dissertation"):
+            continue
+        if (w.get("doi") or "").lower().replace("https://doi.org/", "") in excluded_dois():
             continue
         key = re.sub(r"[^a-z]", "", (w["title"] or "").lower())[:60]
         if not w.get("title") or key in seen:
