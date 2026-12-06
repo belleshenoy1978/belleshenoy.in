@@ -22,7 +22,8 @@ VENUE_FIX = {"W3099145082": "Fungal Diversity 27: 197–211",  # OpenAlex lacks 
              "W2841642689": "Mycosphere 1: 65–72"}
 LINK_FIX = {"W2841642689": "https://www.mycosphere.org/pdf/MC1_7.pdf",  # no DOI: link the publisher's PDF
             "W2519263451": "http://irgu.unigoa.ac.in/drs/handle/unigoa/1830",  # Cryptogamie Mycologie, copy at Goa University
-            "W318967842": "https://www.cabidigitallibrary.org/doi/10.5555/20073166750"}  # Cryptogamie Mycologie, CABI record
+            "W318967842": "https://www.cabidigitallibrary.org/doi/10.5555/20073166750",
+            "W995772351": "https://research.monash.edu/en/publications/pseudohalonectria-miscanthicola-sp-nov-and-three-interesting-fung"}  # Cryptogamie Mycologie, CABI record
 GENERA = ("Paliphora Polyschema Rattania Spadicoides Colletotrichum Candida Vibrio Neodevriesia Sporidesmium Echinosphaeria Vermiculariopsiella "
           "Pseudohalonectria Oxydothis Chalara Sorocybe Caliciopsis Exiguobacterium Bahusutrabeeja "
           "Diplococcium Natarajania Mangifera Geotrichum Pleurotus Metarhizium Beauveria").split()
