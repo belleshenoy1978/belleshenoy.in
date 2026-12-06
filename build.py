@@ -151,7 +151,7 @@ def cited_by_url(p):
 
 
 def pub_item(p):
-    link = '<a class="doi" href="%s">%s</a>' % (html.escape(p["doi"]), html.escape(p["doi"].replace("https://doi.org/", "doi:")) if "doi.org/" in p["doi"] else ("PDF" if p["doi"].lower().endswith(".pdf") else "Article")) if p["doi"] else ""
+    link = '<a class="doi" href="%s">%s</a>' % (html.escape(p["doi"]), html.escape(p["doi"].replace("https://doi.org/", "doi:")) if "doi.org/" in p["doi"] else ("PDF" if p["doi"].lower().endswith(".pdf") else re.sub(r"^https?://(www\.)?", "", p["doi"]).rstrip("/"))) if p["doi"] else ""
     cites = ('<a class="cites" href="%s" title="See the works that cite this paper">%d citation%s &rarr;</a>' % (cited_by_url(p), p["cites"], "" if p["cites"] == 1 else "s")) if p["cites"] and p.get("wid") else ""
     return ('<li class="pub" data-year="%d" data-text="%s"><span class="ptype">%s</span>'
             '<p class="ptitle">%s</p><p class="pauthors">%s</p>'
