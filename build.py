@@ -21,6 +21,7 @@ SITE = "https://www.belleshenoy.in"
 VENUE_FIX = {"W3099145082": "Fungal Diversity 27: 197–211",  # OpenAlex lacks the journal
              "W2841642689": "Mycosphere 1: 65–72"}
 LINK_FIX = {"W2841642689": "https://www.mycosphere.org/pdf/MC1_7.pdf",  # no DOI: link the publisher's PDF
+            "W3099145082": "https://www.researchgate.net/publication/283863088_Morpho-molecular_characterisation_and_epitypification_of_Colletotrichum_capsici_Glomerellaceae_Sordariomycetes_the_causative_agent_of_anthracnose_in_chilli",
             "W2519263451": "http://irgu.unigoa.ac.in/drs/handle/unigoa/1830",  # Cryptogamie Mycologie, copy at Goa University
             "W318967842": "https://www.cabidigitallibrary.org/doi/10.5555/20073166750",
             "W995772351": "https://research.monash.edu/en/publications/pseudohalonectria-miscanthicola-sp-nov-and-three-interesting-fung"}  # Cryptogamie Mycologie, CABI record
