@@ -231,7 +231,8 @@ def build():
         % (p["year"], html.escape(p["venue"]), html.escape(p["doi"] or ("https://openalex.org/" + p["wid"])), italicise(p["title"]), cited_by_url(p), format(p["cites"], ","))
         for p in featured)
     photo = "assets/photo.jpg" if os.path.exists(os.path.join(ROOT, "assets", "photo.jpg")) else ""
-    portrait = ('<img class="portrait" src="%s" alt="Belle Damodara Shenoy" width="360" height="360">' % photo) if photo \
+    portrait = ('<div class="portrait-wrap"><img class="portrait" src="%s" alt="Belle Damodara Shenoy" width="360" height="360">'
+                '<img class="portrait-fungus" src="/assets/fungus.svg" alt="" width="220" height="250" aria-hidden="true"></div>' % photo) if photo \
         else '<div class="portrait monogram" aria-hidden="true">BDS</div>'
     today = datetime.date.today()
     page = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
