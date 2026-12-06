@@ -99,7 +99,7 @@ def is_lead(w):
 def clean_works(raw):
     out, seen = [], set()
     for w in raw["results"]:
-        if w["type"] in ("dataset", "peer-review", "paratext", "preprint"):
+        if w["type"] in ("dataset", "peer-review", "paratext", "preprint", "dissertation"):
             continue
         key = re.sub(r"[^a-z]", "", (w["title"] or "").lower())[:60]
         if not w.get("title") or key in seen:
