@@ -6,7 +6,7 @@
   "venue": "Mycosphere",
   "doi": "10.5943/mycosphere/11/1/8",
   "authors": "N.N. Wijayawardene, K.D. Hyde, L.K.T. Al-Ani, L. Tedersoo, D. Haelewaters, … **B.D. Shenoy** … et al.",
-  "cites": 850,
+  "cites": 849,
   "openalex": "W3022190721",
   "oa": true,
   "author_ids": {
@@ -21,10 +21,10 @@
   "doi": "https://www.researchgate.net/publication/228632565_Impact_of_DNA_sequence-data_on_the_taxonomy_of_anamorphic_fungi",
   "authors": "**B.D. Shenoy**, R. Jeewon, K.D. Hyde",
   "openalex": "W2580315640",
-  "cites": 182,
+  "cites": 181,
   "oa": false,
   "author_ids": {
-   "B. Mahima Shenoy": "A5017907472",
+   "Belle Damodara Shenoy": "A5041311537",
    "Rajesh Jeewon": "A5108757359",
    "KD Hyde": "A5110292792"
   }
@@ -40,7 +40,9 @@
   "openalex": "W2185961662",
   "oa": true,
   "author_ids": {
-   "Yamini Agrawal": "A5046234341"
+   "Yamini Agrawal": "A5046234341",
+   "P Mual": "A5166864671",
+   "Belle Damodara Shenoy": "A5041311537"
   }
  },
  {
@@ -54,7 +56,8 @@
   "openalex": "W2790850678",
   "oa": true,
   "author_ids": {
-   "Gunjan Sharma": "A5047412710"
+   "Gunjan Sharma": "A5047412710",
+   "Belle Damodara Shenoy": "A5041311537"
   }
  },
  {
@@ -82,7 +85,9 @@
   "openalex": "W2596602296",
   "oa": true,
   "author_ids": {
-   "R Khandavilli": "A5065171145"
+   "R Khandavilli": "A5065171145",
+   "Ram Murti Meena": "A5108702471",
+   "Belle Damodara Shenoy": "A5041311537"
   }
  },
  {
@@ -96,7 +101,15 @@
   "openalex": "W2735298179",
   "oa": true,
   "author_ids": {
-   "Nalin N. Wijayawardene": "A5061891071"
+   "Nalin N. Wijayawardene": "A5061891071",
+   "Moslem Papizadeh": "A5056381846",
+   "Alan J. L. Phillips": "A5007116589",
+   "Dhanushka N. Wanasinghe": "A5083052311",
+   "Darbhe Jayarama Bhat": "A5050033326",
+   "H.L.D. Weerahewa": "A5005773638",
+   "Belle Damodara Shenoy": "A5041311537",
+   "Y Wang": "A5166793428",
+   "YQ Huang": "A5166759927"
   }
  },
  {
@@ -110,7 +123,8 @@
   "openalex": "W2185422756",
   "oa": true,
   "author_ids": {
-   "Yamini Agrawal": "A5046234341"
+   "Yamini Agrawal": "A5046234341",
+   "Belle Damodara Shenoy": "A5041311537"
   }
  },
  {
@@ -124,7 +138,11 @@
   "openalex": "W2789239193",
   "oa": true,
   "author_ids": {
-   "Ruvishika S. Jayawardena": "A5001351050"
+   "Ruvishika S. Jayawardena": "A5001351050",
+   "Jiye Yan": "A5029871612",
+   "Lei Cai": "A5029316679",
+   "Belle Damodara Shenoy": "A5041311537",
+   "Gunjan Sharma": "A5047412710"
   }
  },
  {
