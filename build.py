@@ -203,10 +203,11 @@ def pub_item(p):
     link = '<a class="doi" href="%s">%s</a>' % (html.escape(p["doi"]), html.escape(p["doi"].replace("https://doi.org/", "doi:")) if "doi.org/" in p["doi"] else ("PDF" if p["doi"].lower().endswith(".pdf") else "ResearchGate" if "researchgate.net" in p["doi"] else re.sub(r"^https?://(www\.)?", "", p["doi"]).rstrip("/"))) if p["doi"] else ""
     cites = ('<a class="cites" href="%s" title="See the works that cite this paper">%d citation%s &rarr;</a>' % (cited_by_url(p), p["cites"], "" if p["cites"] == 1 else "s")) if p["cites"] and p.get("wid") else ""
     oa = OA_ICON if p.get("oa") else ""
-    return ('<li class="pub%s" data-year="%d" data-text="%s"><span class="ptype">%s</span>'
+    return ('<li class="pub%s" data-year="%d" data-text="%s"><span class="ptype t-%s">%s</span>'
             '<p class="ptitle">%s%s</p><p class="pauthors">%s</p>'
             '<p class="pmeta"><span class="venue">%s</span> %s %s</p></li>') % (
-        " is-oa" if oa else "", p["year"], html.escape((p["title"] + " " + p["venue"]).lower()), TYPE_LABEL.get(p["type"], "Work"),
+        " is-oa" if oa else "", p["year"], html.escape((p["title"] + " " + p["venue"]).lower()),
+        re.sub(r"[^a-z]+", "-", TYPE_LABEL.get(p["type"], "Work").lower()), TYPE_LABEL.get(p["type"], "Work"),
         oa, italicise(p["title"]), p["authors"], html.escape(p["venue"]), link, cites)
 
 
