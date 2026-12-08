@@ -233,7 +233,7 @@ def build():
         for p in featured)
     photo = "assets/photo.jpg" if os.path.exists(os.path.join(ROOT, "assets", "photo.jpg")) else ""
     portrait = ('<div class="portrait-wrap"><img class="portrait" src="%s" alt="Belle Damodara Shenoy" width="360" height="360">'
-                '<img class="portrait-fungus" src="/assets/fungus.svg?v=2" alt="" width="220" height="220" aria-hidden="true"></div>' % photo) if photo \
+                '</div>' % photo) if photo \
         else '<div class="portrait monogram" aria-hidden="true">BDS</div>'
     today = datetime.date.today()
     page = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()

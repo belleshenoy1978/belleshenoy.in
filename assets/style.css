@@ -315,3 +315,18 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,var(-
   .feat,.stat{box-shadow:none}
 }
 .contact h2{font-size:clamp(26px,2.8vw,36px)}
+/* Two-column hero: introduction on the left; photo and citation figures on the right (8 Dec 2026, user request). Fungus drawing removed. */
+.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+.hero-side{display:flex;flex-direction:column;align-items:center;gap:22px;padding:26px 24px 22px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.7));border:1px solid var(--line);box-shadow:0 24px 50px -34px rgba(11,37,69,.45)}
+.hero-side .portrait-wrap{margin:0 auto;width:min(240px,70%);max-width:none}
+.hero-side .portrait{width:100%;height:auto;max-width:none;margin:0}
+.hero-side .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;width:100%}
+.hero-side .stats-note{margin:0;font-size:11.5px;text-align:left}
+.hero .btns{margin-top:28px}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .hero-side{grid-row:auto}
+  .hero-side .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:560px){.hero-side{padding:20px 14px}.hero-side .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
