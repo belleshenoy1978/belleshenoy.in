@@ -388,3 +388,21 @@ footer{font-size:14.5px}
 #research.duo-col .prose{background:#fff;border:1px solid var(--line,#e6e2d8);border-left:4px solid #6a4bc4;border-radius:16px;padding:22px 26px;box-shadow:0 18px 40px -28px rgba(11,37,69,.35)}
 @media (max-width:900px){.duo{grid-template-columns:1fr;gap:36px}}
 #research.duo-col{background:none;padding:0;margin:0}
+
+/* ---------- Font change (8 Dec 2026, user: "change the font, your choice"; Source Serif/Sans felt boring) ----------
+   DM Serif Display (one weight, high contrast) for headings + Plus Jakarta Sans for text. */
+:root{--serif:"DM Serif Display",Georgia,"Times New Roman",serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{font-family:var(--sans);font-size:17px;line-height:1.72}
+h1,h2,h3,.stat b,.year h3,.proj h3,.feat h3,.item h3,.theme h3{font-weight:400!important;letter-spacing:0}
+h1{font-size:clamp(38px,4.6vw,58px);line-height:1.06}
+h2{font-size:clamp(30px,3.4vw,42px);line-height:1.12}
+.duo-col h2{font-size:clamp(26px,2.6vw,34px)}
+.stat b{font-size:30px}
+.hero-side .stat b{font-size:26px}
+.ptitle{font-family:var(--sans);font-weight:600;font-size:16.5px}
+.lede{font-size:19px}
+.prose p,.note{font-size:17px}
+.duo-col .prose p{font-size:16.5px}
+.eyebrow,.kicker{font-weight:700}
+@media (max-width:520px){body{font-size:16.5px}.lede{font-size:17.5px}.prose p,.note{font-size:16.5px}}
+.hero-side .stat span{font-size:11.5px;white-space:nowrap}
