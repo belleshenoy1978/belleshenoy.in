@@ -366,3 +366,16 @@ footer{font-size:14.5px}
 
 @media (max-width:520px){nav a.keep:not(.cvbtn){display:inline;margin-left:0;font-size:15px;font-weight:600;color:var(--ink)}}
 #research .prose p,#teaching .prose p,#mentoring .prose p{max-width:none}
+/* tighter hero: less space under the menu bar, smaller photo panel (8 Dec 2026, user) */
+.hero{padding:34px 0 84px}
+.hero .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center}
+.hero h1{margin:12px 0 16px}
+.hero-side{max-width:340px;justify-self:end;padding:18px 16px 16px;gap:14px;border-radius:20px}
+.hero-side .portrait-wrap{width:150px}
+.hero-side .portrait{box-shadow:0 0 0 5px #fff,0 0 0 8px rgba(19,128,138,.3),0 16px 30px -16px rgba(11,37,69,.35)}
+.hero-side .stats{gap:8px}
+.hero-side .stat{padding:9px 11px;border-top-width:3px}
+.hero-side .stat b{font-size:24px}
+.hero-side .stat span{font-size:12.5px;margin-top:3px}
+@media (max-width:900px){.hero{padding:24px 0 72px}.hero-side{justify-self:center;max-width:420px}.hero-side .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:24px}.hero-side{width:100%}}
