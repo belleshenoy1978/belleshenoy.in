@@ -88,15 +88,36 @@ a.stat:hover{background:#f7fbfb}
 .glance dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .glance dd{margin:2px 0 0;font-size:15.5px;line-height:1.5}
 
-/* research themes */
-.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.theme{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:transform .25s}
-.theme:hover{transform:translateY(-3px)}
-.theme .ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;margin-bottom:16px}
-.theme .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.c1 .ico{background:#e6f3ea;color:var(--leaf)}.c2 .ico{background:#dff1f0;color:var(--sea-dk)}.c3 .ico{background:#fbe3dc;color:var(--coral)}.c4 .ico{background:#ebe5fb;color:var(--violet)}
-.theme h3{margin-bottom:8px}
+/* research themes: colourful cards (9 Dec 2026, user found the plain cards boring) */
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.theme{--a:var(--leaf);--a2:#2f6f22;--soft:#eef7ea;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,var(--soft) 0,var(--card) 46%);border:1px solid color-mix(in srgb,var(--a) 22%,var(--line));
+  border-radius:22px;padding:0 28px 26px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.theme.c2{--a:#127f8a;--a2:#0b4f6c;--soft:#e4f4f5}
+.theme.c3{--a:var(--coral);--a2:#a63d26;--soft:#fdece6}
+.theme.c4{--a:var(--violet);--a2:#45309a;--soft:#efeafc}
+.theme:hover{transform:translateY(-5px);box-shadow:0 22px 44px -22px color-mix(in srgb,var(--a) 70%,transparent)}
+.theme-top{position:relative;margin:0 -28px 20px;height:118px;padding:22px 28px;display:flex;align-items:flex-end;justify-content:space-between;
+  background:linear-gradient(125deg,var(--a) 0%,var(--a2) 100%);color:#fff;overflow:hidden}
+.theme-top::before{content:"";position:absolute;inset:0;opacity:.22;background-repeat:repeat;background-size:64px 64px}
+/* a pattern for each theme: hyphae, waves, droplets, pages */
+.c1 .theme-top::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='M0 40c10-4 14-14 22-16s14 6 22 2 12-12 20-14M22 24c-2-8 2-14 6-18M44 26c4 6 2 14-2 20'/%3E%3Ccircle cx='28' cy='6' r='2'/%3E%3Ccircle cx='42' cy='46' r='2'/%3E%3C/svg%3E")}
+.c2 .theme-top::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='M0 16c8 0 8-8 16-8s8 8 16 8 8-8 16-8 8 8 16 8'/%3E%3C/svg%3E");background-size:64px 22px}
+.c3 .theme-top::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='white'%3E%3Ccircle cx='10' cy='12' r='5'/%3E%3Ccircle cx='40' cy='8' r='3'/%3E%3Ccircle cx='30' cy='36' r='7'/%3E%3Ccircle cx='56' cy='44' r='4'/%3E%3Ccircle cx='12' cy='52' r='3'/%3E%3C/svg%3E")}
+.c4 .theme-top::before{opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='M8 14h20M8 22h14M8 30h18M38 40h18M38 48h12M38 56h16'/%3E%3Crect x='4' y='6' width='28' height='32' rx='3'/%3E%3C/svg%3E")}
+.theme-top .num{position:relative;font-family:var(--serif);font-size:64px;line-height:.8;color:rgba(255,255,255,.55);letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+.theme .ico{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:18px;
+  background:rgba(255,255,255,.95);color:var(--a);box-shadow:0 10px 24px -10px rgba(0,0,0,.45);transition:transform .35s}
+.theme:hover .ico{transform:rotate(-6deg) scale(1.06)}
+.theme .ico svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme h3{margin-bottom:10px;color:var(--a2)}
 .theme p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.7}
+.theme p a{color:var(--a2)}
+.theme .chips{list-style:none;margin:auto 0 0;padding:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.theme .chips li{font-size:13px;font-weight:600;line-height:1;padding:7px 12px;border-radius:999px;
+  background:color-mix(in srgb,var(--a) 12%,#fff);color:var(--a2);border:1px solid color-mix(in srgb,var(--a) 28%,transparent)}
+@media (prefers-reduced-motion:reduce){.theme,.theme .ico{transition:none}.theme:hover,.theme:hover .ico{transform:none}}
+@media print{.theme-top{height:auto;padding:8px 0;background:none;color:#000}.theme-top::before,.theme-top .num{display:none}}
 
 /* projects */
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
