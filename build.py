@@ -253,6 +253,7 @@ def build():
         "@@AUTHOR_ID@@": AUTHOR_ID,
         "@@SITE@@": SITE,
         "@@CSS_VER@@": css_ver(),
+        "@@HELP_VER@@": css_ver("help.js"),
     }.items():
         page = page.replace(k, v)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
@@ -270,9 +271,9 @@ GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-QX16ZXV3
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QX16ZXV3LH');</script>")
 
 
-def css_ver():
+def css_ver(name="style.css"):
     import hashlib
-    return hashlib.md5(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]
+    return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 
 
 def shell(title, desc, canonical, body, image=None):
