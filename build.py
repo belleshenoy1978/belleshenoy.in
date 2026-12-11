@@ -211,6 +211,23 @@ def pub_item(p):
         oa, italicise(p["title"]), p["authors"], html.escape(p["venue"]), link, cites)
 
 
+def write_page(path, page):
+    """Write a page, filling the footer's "Last updated" (IST). A page whose content is unchanged keeps
+    its old time, so the weekly publication job only commits (and the date only moves) on real changes."""
+    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    t = datetime.datetime.now(ist)
+    stamp = f"{t.day} {t:%B %Y}, {t.hour % 12 or 12}:{t:%M} {t:%p} IST"
+    pat = re.compile(r"Last updated: [^<]*")
+    try:
+        old = open(path, encoding="utf-8").read()
+        m = pat.search(old)
+        if m and pat.sub("", old) == page.replace("@@UPDATED@@", "").replace("Last updated: ", ""):
+            stamp = m.group(0)[len("Last updated: "):]
+    except OSError:
+        pass
+    open(path, "w", encoding="utf-8", newline="\n").write(page.replace("@@UPDATED@@", stamp))
+
+
 def build():
     posts = load_posts()
     works = clean_works(json.load(open(os.path.join(ROOT, "data", "openalex-works.json"), encoding="utf-8")))
@@ -256,7 +273,7 @@ def build():
         "@@HELP_VER@@": css_ver("help.js"),
     }.items():
         page = page.replace(k, v)
-    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
+    write_page(os.path.join(ROOT, "index.html"), page)
     build_visitors()
     build_sitemap([])
     print("built index.html:", stats, "years", first_year, "-", years[0])
@@ -303,7 +320,7 @@ def shell(title, desc, canonical, body, image=None):
 <main>
 {body}
 </main>
-<footer><div class="wrap"><span>&copy; {datetime.date.today().year} Belle Damodara Shenoy</span><span><a href="/">www.belleshenoy.in</a></span></div></footer>
+<footer><div class="wrap"><span>&copy; {datetime.date.today().year} Belle Damodara Shenoy</span><span>Last updated: @@UPDATED@@</span><span><a href="/">www.belleshenoy.in</a></span></div></footer>
 </body>
 </html>
 """
@@ -345,7 +362,7 @@ def build_blog(posts):
     index = ('<section class="page-head"><div class="wrap"><p class="eyebrow">Blog</p><h1>Notes, news and <em>reflections</em></h1>'
              '<p class="lede">Research updates, training programmes, MycoAsia and the occasional story from the road.</p></div></section>'
              '<section class="block" style="border-top:0;padding-top:10px"><div class="wrap"><div class="blog-teasers">%s</div></div></section>' % cards)
-    open(os.path.join(bdir, "index.html"), "w", encoding="utf-8", newline="\n").write(
+    write_page(os.path.join(bdir, "index.html"),
         shell("Blog · Belle Damodara Shenoy", "Research updates, training programmes, MycoAsia news and reflections by Dr Belle Damodara Shenoy.", SITE + "/blog/", index))
     for i, p in enumerate(posts):
         newer = posts[i - 1] if i > 0 else None
@@ -361,7 +378,7 @@ def build_blog(posts):
         d = os.path.join(bdir, p["slug"])
         os.makedirs(d, exist_ok=True)
         desc = plain(" ".join(p["body"]))[:155]
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(
+        write_page(os.path.join(d, "index.html"),
             shell(p["title"] + " · Belle Damodara Shenoy", desc, "%s/blog/%s/" % (SITE, p["slug"]), art,
                   (SITE + "/" + p["img"]) if p.get("img") else None))
 
@@ -433,7 +450,7 @@ def build_visitors():
     page = page.replace("</head>", GA + "\n</head>")
     d = os.path.join(ROOT, "visitors")
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
+    write_page(os.path.join(d, "index.html"), page)
 
 
 def build_sitemap(posts):
