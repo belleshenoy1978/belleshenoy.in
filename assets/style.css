@@ -405,3 +405,10 @@ footer a.visitors:hover{color:#7fd1c7}
 .help-form button{background:var(--sea)}
 .world-map .land path{fill:#d6e0ee;stroke:#d6e0ee}
 @media print{footer{background:none;color:#000}footer:before{display:none}}
+
+/* One colour throughout (user, 11 Dec 2026: "too many colors"): navy numbers and labels, teal rules */
+.stat b,.stat:nth-child(1) b,.stat:nth-child(2) b,.stat:nth-child(3) b,.stat:nth-child(4) b{color:var(--deep-2)}
+.kicker,.k1,.k2,.k3,.k4,.k5{background:#e1ecf8;color:var(--deep-2)}
+.feat,.feat:nth-child(3n+2),.feat:nth-child(3n){border-top-color:var(--sea)}
+.fcites b{color:var(--deep-2)}
+.card,.card+.card{border-top-color:var(--sea)}
