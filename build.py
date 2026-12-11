@@ -299,7 +299,7 @@ def shell(title, desc, canonical, body, image=None):
 <link rel="stylesheet" href="/assets/style.css?v={css_ver()}">
 </head>
 <body>
-<header class="top scrolled"><div class="wrap bar"><a class="mark" href="/">Belle <span>D.</span> Shenoy</a><nav>{NAV}</nav></div></header>
+<header class="top scrolled"><div class="wrap bar"><a class="mark" href="/">Belle D. Shenoy</a><nav>{NAV}</nav></div></header>
 <main>
 {body}
 </main>
@@ -401,7 +401,7 @@ def build_visitors():
         meta["centres"].setdefault(iso, [round((lon + 180) * 1000 / 360, 1), round(233.2 - lat * 1000 / 360, 1)])
     land = "".join('<path d="%s"/>' % d for _iso, _name, d in world["countries"])
     body = f"""<section class="block visit-page"><div class="wrap">
-  <p class="kicker">Visitors</p>
+  <p class="kicker k1">Visitors</p>
   <h1 class="visit-h1">Visitors around the world</h1>
   <p class="visit-lede">Where visitors to this website come from. Each visitor is counted once a day.</p>
   <p class="visit-periods" role="group" aria-label="Period">
@@ -427,7 +427,9 @@ def build_visitors():
     page = shell("Visitors around the world – Belle Damodara Shenoy",
                  "Where visitors to www.belleshenoy.in come from: a world map of daily visitor counts by country.",
                  SITE + "/visitors/", body)
-    page = page.replace("<nav>" + NAV + "</nav>", '<nav><a class="keep" href="/">Home</a><a class="keep" href="/#publications">Publications</a></nav>')
+    # same menu as the home page (11 Dec 2026)
+    page = page.replace("<nav>" + NAV + "</nav>", '<nav><a href="/#about">About</a><a href="/#research">Research</a><a href="/#projects">Projects</a>'
+                        '<a class="keep" href="/#publications">Publications</a><a href="/#teaching">Teaching</a><a href="/#contact" class="cta">Contact</a></nav>')
     page = page.replace("</head>", GA + "\n</head>")
     d = os.path.join(ROOT, "visitors")
     os.makedirs(d, exist_ok=True)
