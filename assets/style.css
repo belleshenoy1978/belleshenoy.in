@@ -412,3 +412,7 @@ footer a.visitors:hover{color:#7fd1c7}
 .feat,.feat:nth-child(3n+2),.feat:nth-child(3n){border-top-color:var(--sea)}
 .fcites b{color:var(--deep-2)}
 .card,.card+.card{border-top-color:var(--sea)}
+
+/* Projects: both cards the same navy (user, 11 Dec 2026: "too much color" in Editorial and scholarly initiatives) */
+.p1,.p2{background:radial-gradient(500px 260px at 100% 0%,rgba(127,209,199,.18),transparent 65%),linear-gradient(140deg,#0f2c52,#163d70)}
+.proj .tag,.p2 .tag{color:#cfe0f3;background:rgba(255,255,255,.12)}
