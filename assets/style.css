@@ -358,11 +358,10 @@ a.stat:hover{background:var(--tint)}
 .k6{background:rgba(127,209,199,.16);color:#7fd1c7}
 .glance{border-top-color:var(--sea)}
 
-/* research themes: same card idea, family colours (navy, teal, blue, amber) */
-.theme{--a:var(--leaf);--a2:#163f38;--soft:#e7f0ee;border-radius:18px}
-.theme.c2{--a:#163d70;--a2:#0f2c52;--soft:#e6edf7}
-.theme.c3{--a:#0f6b66;--a2:#0b524e;--soft:#e2f1ef}
-.theme.c4{--a:#b07a22;--a2:#7a4a12;--soft:#f8efdf}
+/* research themes: one colour for all four cards (user, 11 Dec 2026: "too many colors") */
+.theme,.theme.c2,.theme.c3,.theme.c4{--a:#163d70;--a2:#0f2c52;--soft:#f3f6fa;border-radius:18px;border-color:var(--line)}
+.theme .chips li{background:var(--tint);border-color:var(--line);color:var(--ink-2)}
+.theme h3{color:var(--ink)}
 .theme-top{height:108px}
 .theme-top .num{font-weight:500}
 
