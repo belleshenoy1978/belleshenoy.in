@@ -1,13 +1,16 @@
-/* belleshenoy.in — clean rebuild (8 Dec 2026). DM Serif Display headings, Plus Jakarta Sans text. */
+/* belleshenoy.in — clean rebuild (8 Dec 2026); restyled 11 Dec 2026 to match MycoAsia / FungusGuru. */
 :root{
-  --serif:"DM Serif Display",Georgia,"Times New Roman",serif;
-  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ink:#0f2233; --ink-2:#4a5a68; --ink-3:#7a8794;
-  --bg:#fbfaf7; --tint:#f3f0ea; --card:#fff; --line:#e6e1d8;
-  --deep:#0b2f3d; --deep-2:#12475a; --sea:#127f8a; --sea-dk:#0b5e67;
-  --gold:#d89a2b; --coral:#e06a4e; --violet:#6c4fc8; --leaf:#4f9a3c;
-  --radius:18px; --wrap:1160px;
-  --shadow:0 1px 2px rgba(15,34,51,.05),0 14px 36px -22px rgba(15,34,51,.35);
+  /* 11 Dec 2026: aligned with www.mycoasia.org and www.fungusguru.com (user: "should not look out of place").
+     Fraunces headings + Inter text and the MycoAsia navy/teal/amber palette. */
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ink:#0f2142; --ink-2:#2f3d57; --ink-3:#5a6780;
+  --bg:#ffffff; --tint:#edf0f5; --card:#fff; --line:#d3dce9;
+  --deep:#0f2c52; --deep-2:#163d70; --sky:#24538f; --sea:#0f6b66; --sea-dk:#0b524e;
+  --gold:#d49a3a; --coral:#24538f; --violet:#8f5516; --leaf:#1f5c52;
+  --fg-forest:#0f2e2a; --fg-lime:#c6f24e;
+  --radius:14px; --wrap:1180px;
+  --shadow:0 1px 3px rgba(15,44,82,.10),0 10px 28px -12px rgba(15,44,82,.32);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -301,3 +304,105 @@ footer a.visitors{color:inherit;text-decoration:none}footer a.visitors:hover{col
   .help-box{right:8px;left:8px;bottom:72px;width:auto;max-height:calc(100vh - 90px)}
 }
 @media print{.help-dock,.help-box{display:none!important}}
+
+
+/* ===== Family look (11 Dec 2026): same type, colours, header, hero, buttons and footer as www.mycoasia.org ===== */
+body{font:16.5px/1.65 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.2}
+h3{font-size:21px}
+a{color:var(--deep-2)}a:hover{color:var(--sea)}
+
+/* header: white bar with a hairline, like MycoAsia */
+header.top{background:color-mix(in srgb,#fff 92%,transparent);border-bottom:1px solid var(--line)}
+header.top.scrolled{box-shadow:0 2px 10px -6px rgba(15,44,82,.25)}
+.bar{height:72px}
+.mark{font:600 22px/1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+nav a{color:var(--ink);font-size:15px;border-radius:10px;padding:10px 12px}
+nav a:hover{background:var(--tint);color:var(--deep-2)}
+nav a.cta{background:var(--sea);color:#fff;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600}
+nav a.cta:hover{background:var(--sea-dk);color:#fff}
+
+/* hero: pale grey-blue with a teal glow and faint hyphae lines (MycoAsia home hero) */
+.hero{color:var(--ink-2);background:radial-gradient(900px 520px at 88% 30%,rgba(15,107,102,.12),transparent 62%),var(--tint);border-bottom:1px solid var(--line)}
+.hero::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='420' viewBox='0 0 1440 420' fill='none' stroke='%2324538f' stroke-linecap='round'%3E%3Cg opacity='.16'%3E%3Cpath d='M0 330c160-40 300 30 460-10s260-120 440-90 300 110 540 60'/%3E%3Cpath d='M460 320c-20-70 10-140 80-180M900 230c40 50 120 70 190 50M1180 260c10-70 60-120 130-130'/%3E%3Cpath d='M0 220c90 10 160-30 210-90s130-80 210-50'/%3E%3C/g%3E%3Cg fill='%230f6b66' stroke='none' opacity='.3'%3E%3Ccircle cx='460' cy='320' r='3'/%3E%3Ccircle cx='900' cy='230' r='3'/%3E%3Ccircle cx='1180' cy='260' r='2.5'/%3E%3Ccircle cx='210' cy='130' r='2.5'/%3E%3C/g%3E%3C/svg%3E") center bottom/cover no-repeat}
+.hero-grid{padding-top:80px;padding-bottom:116px}
+.eyebrow{font:600 12.5px var(--sans);letter-spacing:.14em;color:var(--sea)}
+.hero h1{color:var(--ink);font-weight:500;letter-spacing:-.025em;font-size:clamp(38px,5.2vw,62px)}
+.role{color:var(--ink-2)}
+.role a{color:var(--deep-2);text-decoration-color:color-mix(in srgb,var(--deep-2) 40%,transparent)}
+.btn{padding:12px 20px;border:1.5px solid transparent;line-height:1.2}
+.btn.solid{background:var(--sea);color:#fff}
+.btn.solid:hover{background:var(--sea-dk);color:#fff}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--deep)}
+.btn.ghost:hover{background:#fff;border-color:var(--sea);color:var(--sea)}
+.portrait-wrap{background:linear-gradient(140deg,var(--deep-2),var(--sea) 60%,#7fd1c7)}
+.portrait-wrap::before{border-color:color-mix(in srgb,var(--sky) 35%,transparent)}
+.portrait{border-color:#fff}
+.portrait.monogram{background:var(--deep)}
+
+/* figures strip */
+.stats{border-radius:var(--radius)}
+.stat b{font:500 32px/1.1 var(--serif);letter-spacing:-.01em}
+.stat:nth-child(1) b{color:var(--deep-2)}.stat:nth-child(2) b{color:var(--sea)}.stat:nth-child(3) b{color:var(--sky)}.stat:nth-child(4) b{color:#b07a22}
+.stat span{color:var(--ink-3)}
+a.stat:hover{background:var(--tint)}
+
+/* sections */
+.block{padding:84px 0}
+.block.tint{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{padding:4px 11px;font-size:12px;font-weight:600}
+.k1,.k4{background:#e1ecf8;color:var(--deep-2)}
+.k2,.k5{background:#dcefed;color:var(--sea-dk)}
+.k3{background:#f6ead3;color:#8f5516}
+.k6{background:rgba(127,209,199,.16);color:#7fd1c7}
+.glance{border-top-color:var(--sea)}
+
+/* research themes: same card idea, family colours (navy, teal, blue, amber) */
+.theme{--a:var(--leaf);--a2:#163f38;--soft:#e7f0ee;border-radius:18px}
+.theme.c2{--a:#163d70;--a2:#0f2c52;--soft:#e6edf7}
+.theme.c3{--a:#0f6b66;--a2:#0b524e;--soft:#e2f1ef}
+.theme.c4{--a:#b07a22;--a2:#7a4a12;--soft:#f8efdf}
+.theme-top{height:108px}
+.theme-top .num{font-weight:500}
+
+/* project cards in each site's own colours */
+.proj{border-radius:18px}
+.p1{background:radial-gradient(500px 260px at 100% 0%,rgba(127,209,199,.22),transparent 65%),linear-gradient(140deg,#0f2c52,#163d70)}
+.p2{background:radial-gradient(500px 260px at 100% 0%,rgba(198,242,78,.18),transparent 65%),var(--fg-forest)}
+.proj .tag{color:#f2c97a}
+.p2 .tag{color:var(--fg-lime)}
+.proj h3{font-weight:500}
+
+/* publications */
+.feat{border-top-color:var(--deep-2)}
+.feat:nth-child(3n+2){border-top-color:var(--sea)}.feat:nth-child(3n){border-top-color:var(--gold)}
+.fcites b{font-weight:500;color:var(--sea)}
+.year h3{color:var(--deep-2)}
+.pub{border-radius:12px}
+.pub:hover{border-color:color-mix(in srgb,var(--sky) 40%,var(--line))}
+.pubtools input:focus,.pubtools select:focus{outline-color:var(--sea)}
+
+/* teaching */
+.card{border-top-color:var(--sea)}
+.card+.card{border-top-color:var(--gold)}
+
+/* contact: the navy panel used on MycoAsia */
+.contact{border-radius:20px;color:#c3d2e6;background:radial-gradient(1000px 400px at 90% 0%,#1d4f8f 0%,transparent 60%),var(--deep)}
+.contact a{color:#7fd1c7}
+.contact .links a{color:#fff}
+.links small{color:#a9bcd6}
+
+/* footer: navy band with the MycoAsia gradient rule */
+footer{position:relative;border-top:0;padding:30px 0;background:radial-gradient(700px 300px at 100% 0%,rgba(15,107,102,.22),transparent 70%),#081a33;color:#c3d2e6}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#24538f,#7fd1c7 60%,#0f6b66)}
+footer a,footer a.visitors{color:#e6edf6}
+footer a.visitors:hover{color:#7fd1c7}
+.visit-page+footer,main+footer{margin-top:0}
+
+/* help button, as on MycoAsia */
+.help-open,.help-head,.help-msg.me{background:var(--deep)}
+.help-open:hover{background:var(--deep-2)}
+.help-form button{background:var(--sea)}
+.world-map .land path{fill:#d6e0ee;stroke:#d6e0ee}
+@media print{footer{background:none;color:#000}footer:before{display:none}}
