@@ -1,5 +1,18 @@
 [
  {
+  "title": "Is the Linnaean tradition slowing down fungal taxonomy?",
+  "year": 2026,
+  "type": "article",
+  "venue": "MycoAsia 2026/05",
+  "doi": "https://www.mycoasia.org/202605.html",
+  "authors": "**B.D. Shenoy**",
+  "oa": true,
+  "note": "DOI 10.59265/mycoasia.2026-05 not yet resolving on 12 Dec 2026; switch link to the DOI once it does",
+  "author_ids": {
+   "Belle Damodara Shenoy": "A5041311537"
+  }
+ },
+ {
   "title": "Outline of Fungi and fungus-like taxa",
   "year": 2020,
   "type": "article",
