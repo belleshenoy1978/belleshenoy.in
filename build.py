@@ -320,7 +320,7 @@ def shell(title, desc, canonical, body, image=None):
 <main>
 {body}
 </main>
-<footer><div class="wrap"><span>&copy; {datetime.date.today().year} Belle Damodara Shenoy</span><span>Last updated: @@UPDATED@@</span><span><a href="/">www.belleshenoy.in</a></span></div></footer>
+<footer><div class="wrap"><span>&copy; {datetime.date.today().year} Belle Damodara Shenoy &middot; Editor-in-Chief, <a href="https://www.mycoasia.org" target="_blank" rel="noopener">MycoAsia</a></span><span>Last updated: @@UPDATED@@</span><span><a href="/">www.belleshenoy.in</a></span></div></footer>
 </body>
 </html>
 """
