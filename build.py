@@ -132,7 +132,7 @@ def extra_works():
         out.append({"title": e["title"], "year": int(e["year"]), "type": e.get("type", "article"),
                     "venue": e.get("venue", ""), "doi": ("https://doi.org/" + doi) if doi and not doi.startswith("http") else doi,
                     "cites": e.get("cites") or 0, "wid": e.get("openalex", ""), "authors": au, "oa": bool(e.get("oa")) or (e.get("openalex") or "-").lower() in OA_EXTRA,
-                    "lead": au.startswith("<b>")})
+                    "lead": au.startswith("<b>"), "date": e.get("date", "")})
     return out
 
 
@@ -177,7 +177,7 @@ def clean_works(raw):
         src = VENUE_FIX.get(w["id"].rsplit("/", 1)[-1], src)
         out.append({"title": w["title"], "year": w["publication_year"], "type": w["type"],
                     "venue": src, "doi": w.get("doi") or LINK_FIX.get(w["id"].rsplit("/", 1)[-1], ""), "cites": w.get("cited_by_count", 0), "wid": w["id"].rsplit("/", 1)[-1],
-                    "authors": authors_html(w), "lead": is_lead(w),
+                    "authors": authors_html(w), "lead": is_lead(w), "date": w.get("publication_date") or "",
                     "oa": published_oa(w) or (w.get("doi") or "").lower().replace("https://doi.org/", "") in OA_EXTRA
                     or w["id"].rsplit("/", 1)[-1].lower() in OA_EXTRA})
     for e in extra_works():
@@ -239,7 +239,9 @@ def build():
     # Citation figures are OpenAlex's own author-profile numbers, so they match what readers see on OpenAlex.
     # (Summing the listed works would add citations of papers OpenAlex does not credit to this author.)
     stats = {"works": len(works), "cites": author["cited_by_count"], "h": author["summary_stats"]["h_index"]}
-    works.sort(key=lambda p: (-p["year"], p["title"].lower()))
+    # Newest first: by year, then by publication date within the year (works without a date go last in their year).
+    works.sort(key=lambda p: p["title"].lower())
+    works.sort(key=lambda p: (p["year"], p.get("date") or ""), reverse=True)
     years = sorted({p["year"] for p in works}, reverse=True)
     first_year = min(years)
     featured = sorted((p for p in works if p.get("lead") and p["type"] != "dissertation"), key=lambda p: -p["cites"])[:6]
