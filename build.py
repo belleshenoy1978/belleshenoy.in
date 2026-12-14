@@ -171,6 +171,9 @@ def clean_works(raw):
         src = ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or ""
         if src.lower().startswith("springer ebooks"):
             src = "Springer"
+        m = re.search(r"10\.59265/mycoasia\.(\d{4})-(\d+)", w.get("doi") or "", re.I)
+        if m:  # MycoAsia DOIs are deposited via Zenodo, so OpenAlex names Zenodo as the source
+            src = "MycoAsia %s/%s" % (m.group(1), m.group(2))
         src = VENUE_FIX.get(w["id"].rsplit("/", 1)[-1], src)
         out.append({"title": w["title"], "year": w["publication_year"], "type": w["type"],
                     "venue": src, "doi": w.get("doi") or LINK_FIX.get(w["id"].rsplit("/", 1)[-1], ""), "cites": w.get("cited_by_count", 0), "wid": w["id"].rsplit("/", 1)[-1],
