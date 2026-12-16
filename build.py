@@ -452,14 +452,16 @@ def build_visitors():
     # same menu as the home page (11 Dec 2026)
     page = page.replace("<nav>" + NAV + "</nav>", '<nav><a href="/#about">About</a><a href="/#research">Research</a><a href="/#projects">Projects</a>'
                         '<a class="keep" href="/#publications">Publications</a><a href="/#teaching">Teaching</a><a href="/#contact" class="cta">Contact</a></nav>')
-    page = page.replace("</head>", GA + "\n</head>")
+    # a thin, numbers-only page: kept out of search results (SEO, 16 Dec 2026)
+    page = page.replace("</head>", '<meta name="robots" content="noindex, follow">\n' + GA + "\n</head>")
     d = os.path.join(ROOT, "visitors")
     os.makedirs(d, exist_ok=True)
     write_page(os.path.join(d, "index.html"), page)
 
 
 def build_sitemap(posts):
-    urls = [SITE + "/", SITE + "/visitors/"]
+    # the home page only: the visitors page is noindex (SEO, 16 Dec 2026)
+    urls = [SITE + "/"]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % "".join(
         "  <url><loc>%s</loc></url>\n" % u for u in urls)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(xml)

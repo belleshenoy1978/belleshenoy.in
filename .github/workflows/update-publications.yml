@@ -20,6 +20,6 @@ jobs:
           if git diff --quiet -- index.html; then echo "No changes"; exit 0; fi
           git config user.name "publication-updater"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html data
+          git add index.html data sitemap.xml robots.txt visitors
           git commit -m "Update publications from OpenAlex"
           git push
