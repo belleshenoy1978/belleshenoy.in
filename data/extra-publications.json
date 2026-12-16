@@ -9,8 +9,12 @@
   "oa": true,
   "date": "2026-12-14",
   "author_ids": {
-   "Belle Damodara Shenoy": "A5041311537"
-  }
+   "Ann Rose C. O.": "A5169108213",
+   "Belle Damodara Shenoy": "A5041311537",
+   "T. N. R. Srinivas": "A5090803961"
+  },
+  "cites": 0,
+  "openalex": "W7252054260"
  },
  {
   "title": "Outline of Fungi and fungus-like taxa",
@@ -190,7 +194,7 @@
   "doi": "https://www.researchgate.net/publication/228632565_Impact_of_DNA_sequence-data_on_the_taxonomy_of_anamorphic_fungi",
   "authors": "**B.D. Shenoy**, R. Jeewon, K.D. Hyde",
   "openalex": "W2580315640",
-  "cites": 185,
+  "cites": 186,
   "oa": false,
   "author_ids": {
    "Belle Damodara Shenoy": "A5041311537",
