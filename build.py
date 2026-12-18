@@ -20,6 +20,8 @@ SITE = "https://www.belleshenoy.in"
 # Scientific names to set in italics (genus names; an epithet that follows is italicised with it)
 VENUE_FIX = {"W3099145082": "Fungal Diversity 27: 197–211",  # OpenAlex lacks the journal
              "W2841642689": "Mycosphere 1: 65–72"}
+# Authors whose name short_name() cannot abbreviate correctly, by OpenAlex author ID
+NAME_FIX = {"A5169108213": "Ann Rose C. O."}  # given name "Ann Rose"; short_name gives "A.R.C. O."
 LINK_FIX = {"W2841642689": "https://www.mycosphere.org/pdf/MC1_7.pdf",  # no DOI: link the publisher's PDF
             "W3099145082": "https://www.researchgate.net/publication/283863088_Morpho-molecular_characterisation_and_epitypification_of_Colletotrichum_capsici_Glomerellaceae_Sordariomycetes_the_causative_agent_of_anthracnose_in_chilli",
             "W2519263451": "http://irgu.unigoa.ac.in/drs/handle/unigoa/1830",  # Cryptogamie Mycologie, copy at Goa University
@@ -84,8 +86,8 @@ def short_name(name):
 def authors_html(w):
     names = []
     for a in w["authorships"]:
-        n = html.escape(short_name(a["author"]["display_name"]))
         aid = (a["author"].get("id") or "").rsplit("/", 1)[-1]
+        n = html.escape(NAME_FIX.get(aid) or short_name(a["author"]["display_name"]))
         if aid == AUTHOR_ID:
             n = "<b>%s</b>" % n
         elif aid:
