@@ -13,21 +13,21 @@
     { id: "supervision", q: "Can I join Dr Shenoy as a student or researcher?",
       keys: "student phd masters msc project internship intern dissertation supervision supervisor guide guidance join lab opening vacancy postdoc fellowship work with under",
       a: "Enquiries about research supervision are welcome. Dr Shenoy guides students and early-career researchers from first research plan to publication. " +
-         "Email " + mail + " with a brief note on your research interests. See <a href=\"#mentoring\">Students &amp; collaborators</a>." },
+         "Email " + mail + " with a brief note on your research interests. See <a href=\"#mentoring\">Teaching</a>." },
     { id: "collab", q: "Is Dr Shenoy open to collaboration?",
       keys: "collaboration collaborate collaborator joint project partner partnership proposal together fungi marine diversity",
       a: "Yes, collaboration on fungal diversity, systematics and evolution is welcome. Write to " + mail + " with a short note on the idea. See <a href=\"#contact\">Contact</a>." },
     { id: "workshop", q: "Does Dr Shenoy run workshops or training?",
       keys: "workshop workshops training course teach teaching lecture talk invited hands-on programme outreach barcoding phylogenetics writing",
       a: "Yes: workshops, hands-on programmes and outreach on fungal identification and taxonomy, DNA barcoding, molecular phylogenetic analysis and scientific writing. " +
-         "To invite Dr Shenoy, email " + mail + ". See <a href=\"#teaching\">Teaching &amp; training</a>." },
+         "To invite Dr Shenoy, email " + mail + ". See <a href=\"#teaching\">Teaching</a>." },
     { id: "research", q: "What are Dr Shenoy's research areas?",
       keys: "research areas interests topics field speciality specialisation fungi marine deep sea mangroves tarballs colletotrichum",
       a: "Fungal systematics and phylogeny (e.g. the ApMat marker in the <i>Colletotrichum gloeosporioides</i> species complex), marine and deep-sea microbiology " +
          "(oxygen-minimum zones, abyssal sediments, mangroves), microbes of tarballs on Goa beaches (including <i>Vibrio</i>), and open science. See <a href=\"#research\">Research</a>." },
     { id: "pubs", q: "Where can I find Dr Shenoy's publications?",
       keys: "publications papers articles list citations cited h-index openalex orcid google scholar pdf download read",
-      a: "See <a href=\"#publications\">Publications</a>: the list can be searched and filtered by year, and open-access papers are marked. " +
+      a: "See <a href=\"#publications\">Publications</a>: the list can be searched, filtered by year and sorted by citations, and open-access papers are marked. " +
          "It is updated weekly from OpenAlex. For a paper you cannot access, email " + mail + "." },
     { id: "cv", q: "Is a CV available?",
       keys: "cv resume biodata bio biography profile career",
@@ -51,7 +51,7 @@
          "Never decide whether a wild mushroom is safe to eat from a website or photo." },
     { id: "orcid", q: "What are Dr Shenoy's ORCID and other profiles?",
       keys: "orcid openalex profile id identifier scholar researchgate links",
-      a: "The ORCID iD, OpenAlex record and CSIR-NIO profile are linked in the <a href=\"#contact\">Contact</a> section and at the top of the page." }
+      a: "The ORCID iD, OpenAlex record and CSIR-NIO profile are linked at the <a href=\"#top\">top of the page</a>." }
   ];
   var STARTERS = ["supervision", "contact", "workshop", "pubs"];
 
