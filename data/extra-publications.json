@@ -1,5 +1,18 @@
 [
  {
+  "title": "Open fungal data mirror the mycologists as much as the fungi: lessons from 55 FungusGuru reports",
+  "year": 2026,
+  "type": "editorial",
+  "venue": "MycoAsia 2026/10",
+  "doi": "https://www.mycoasia.org/202610",
+  "authors": "**B.D. Shenoy**",
+  "oa": true,
+  "date": "2026-12-30",
+  "author_ids": {
+   "Belle Damodara Shenoy": "A5041311537"
+  }
+ },
+ {
   "title": "New insights into deep-sea fungal diversity from the Bay of Bengal",
   "year": 2026,
   "type": "article",
