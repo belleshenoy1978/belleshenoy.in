@@ -23,8 +23,9 @@ VENUE_FIX = {"W3099145082": "Fungal Diversity 27: 197–211",  # OpenAlex lacks 
 # Authors whose name short_name() cannot abbreviate correctly, by OpenAlex author ID
 NAME_FIX = {"A5169108213": "Ann Rose C. O."}  # given name "Ann Rose"; short_name gives "A.R.C. O."
 # DOIs not yet active at doi.org: link the article page for the time being (user, 30 Dec 2026).
-# Remove an entry once its DOI resolves.
-DOI_PENDING = {"https://doi.org/10.59265/mycoasia.2026-09": "https://www.mycoasia.org/202609"}
+# Remove an entry once its DOI resolves. 10.59265/mycoasia.2026-09 resolved and was removed on
+# 1 Jan 2027; checked at doi.org, it redirects to www.mycoasia.org/202609.
+DOI_PENDING = {}
 LINK_FIX = {"W2841642689": "https://www.mycosphere.org/pdf/MC1_7.pdf",  # no DOI: link the publisher's PDF
             "W3099145082": "https://www.researchgate.net/publication/283863088_Morpho-molecular_characterisation_and_epitypification_of_Colletotrichum_capsici_Glomerellaceae_Sordariomycetes_the_causative_agent_of_anthracnose_in_chilli",
             "W2519263451": "http://irgu.unigoa.ac.in/drs/handle/unigoa/1830",  # Cryptogamie Mycologie, copy at Goa University
